@@ -54,8 +54,8 @@ look, built with the kit's caption tools or the closest CapCut pack preset.
 
 ## 3. Edit to the card
 
-Use the kit's normal pipeline: cut-silences / cut-mistakes, then add-zooms (centered with face_track), then
-captions, then inserts (HyperFrames cards, mention captures, collage), then real-sfx and earshot for sound.
+Use the kit's normal pipeline: cut-silences / cut-mistakes (speech only), then punch-ins with ffmpeg crop/scale where the card asks for them, then
+captions, then inserts (HyperFrames cards, mention captures), then real-sfx and earshot for sound.
 Hit the card's numbers, not just its adjectives. If the user's footage can't support a move (for example,
 there's no B-roll for a 30% insert share), build UI/HyperFrames inserts instead and say so.
 

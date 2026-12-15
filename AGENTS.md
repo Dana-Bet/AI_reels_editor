@@ -8,28 +8,22 @@ rendering, transcript-driven cuts, and reusable motion graphics.
 `AGENTS.md` and `CLAUDE.md` contain the same standing guide. Keep them synchronized.
 Claude Code uses `.claude/skills/`. Codex uses the generated `.agents/skills/`.
 Edit canonical skills in `.claude/skills/`, then run `npm run sync:skills`.
-Use `$edit-video` in Codex, `/edit-video` in Claude Code, or natural language.
+Use `/video-editing-god-mode` in Claude Code, or natural language.
 Model and permission choices belong to the user; `.codex/config.toml` only adds
 document loading defaults. Work locally unless the user requests subagents.
 
 ## Start and route
 
 Read `README.md` for installation and `docs/WORKFLOW.md` for a complete edit.
-Use `edit-video` to coordinate transcription, cuts, design, and verification.
+Use `video-editing-god-mode` to route a request and `short-form-edit` or `ghost-editor` for a full reel.
 For one stage, load the matching local skill:
 
 | Need | Skill |
 | --- | --- |
 | Reels, Shorts, and short advertisements | `short-form-edit` |
-| Motion-design showreels and brand reels cut to music | `motion-showreel` |
-| Existing May Shorts example maintenance | `short-form-video` |
-| New motion-graphics video from a brief | `make-a-video` |
-| Website-inspired compositions | `website-to-hyperframes` |
-| Full raw-video edit | `edit-video` |
 | Silence removal | `cut-silences` |
 | Retakes, false starts, or stutters | `cut-mistakes` |
 | Narrative arc, persistent world, and visual callbacks | `video-storytelling` |
-| Overlay beats, paper takeovers, and glass cards | `hyperframes-video-beats` |
 | Select or extend styles and templates | `style-library` |
 | HTML compositions and media timing | `hyperframes` |
 | Preview, lint, and rendering | `hyperframes-cli` |

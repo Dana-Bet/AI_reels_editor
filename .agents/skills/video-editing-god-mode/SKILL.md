@@ -18,29 +18,15 @@ Ask at most two questions, then route:
 | They want | Use |
 | --- | --- |
 | A reel, YouTube Short, TikTok or short ad from talking-head footage | `short-form-edit` (or `ghost-editor` for a full phone-reel pipeline) |
-| Hooks, pacing and loops that hold attention in a short | `short-form-retention`, `short-form-video` |
+| Hooks, pacing and loops that hold attention in a short | `short-form-retention` |
 | Copy the editing style of a trending reel onto their footage | `trend-style-copy` |
 | Break down why a viral video works (shot list, structure, brief) | `video-structure-analyzer` |
-| A full long-form (16:9) edit | `edit-video` |
 | An editor's judgment on cuts, pacing, audio levels, captions, color | `editing-videos` |
 | Only cut dead air | `cut-silences` |
 | Only remove stutters, false starts, retakes | `cut-mistakes` |
-| Punch-zooms and slow pushes on a flat talking head | `add-zooms` |
 | Animated name tags and broadcast titles | `lower-thirds` |
-| A long-form video whose graphics feel like one world | `video-storytelling` + `hyperframes-video-beats` |
-| A top-10, "types of", or 0-10 rating video | `ranked-list` |
-| An S-to-F tier list video | `tier-list` |
-| A local-business makeover episode (before, step board, website reveal) | `business-makeover` |
-| Contractor and trades videos | `contractor-styles` |
-| Real estate listing tours and agent reels | `real-estate-styles` |
-| A premium commercial for a business | `business-motion-film` |
-| Launch videos, product promos, kinetic type, brand stings | `motionmaxxing`, `motion-showreel` |
-| A short film made entirely in code, in an art style | `lemo-opuscar` |
-| A paper-collage explainer | `collage` |
+| A story arc and visual callbacks across the reel | `video-storytelling` |
 | Sound design with real recorded sound effects | `real-sfx` |
-| YouTube titles, thumbnails and description | `youtube-packaging` |
-| A video from scratch, no footage, beginner | `make-a-video` |
-| A video from a website | `website-to-hyperframes` |
 | Pick or extend a visual style | `style-library` |
 | Write or fix a HyperFrames composition | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `gsap` |
 | Unattended edits from a watched folder | `scripts/drive-inbox.mjs` (see "Watched folder" below) |

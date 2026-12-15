@@ -501,7 +501,7 @@ try {
     const letters = "ABCDEF".slice(0, OPTIONS).split("");
     const prompt = (job.kind === "short"
       ? `Use the short-form-edit skill to turn ${localRaw} into 9:16 reels. Work in video-projects/${project}/.`
-      : `Use the edit-video skill to edit ${localRaw} into polished 16:9 videos. Work in video-projects/${project}/.`)
+      : `Use the short-form-edit skill to edit ${localRaw} into polished 16:9 videos. Work in video-projects/${project}/.`)
       + `\nMy instructions for this clip: ${job.notes || "(none: strongest hook, tighten dead air and mistakes, motion graphics and animated B-roll for each point, purposeful SFX, no music)"}`
       + (resumed ? `\nAn earlier run on this clip was interrupted. Check video-projects/${project}/ and reuse any work that is already finished there (transcript, cuts, compositions, renders).` : "")
       + brandContext(job.brand) + commonRules + optionRules(letters);
@@ -547,7 +547,7 @@ ${job.files.map((f) => `- ${f}`).join("\n")}
   (for example "DeLDnWSJis0 ....mp4") are that link, already downloaded: analyze the file and use my note from that line.
   For links without a file, try "yt-dlp -o <tmp path> <link>" into tmp/inspiration/${slug(job.brand)}/.
   If a download fails, use my description instead and say which links failed.
-- Videos: use the motion-showreel reference analysis tools and sample frames to measure pacing, cut rate, caption style
+- Videos: use the trend-style-copy measure script (.claude/skills/trend-style-copy/scripts/measure.mjs) and sample frames to measure pacing, cut rate, caption style
   (font, weight, size, color, case, placement, how words appear), transitions, color grade, graphics, B-roll and sound effects.
 - Screenshots: describe caption fonts, sizes, colors, placement and layout.
 Write the result to ${rel}/inspiration.md: one section per reel, then a "What to do by default for ${job.brand}" list,
