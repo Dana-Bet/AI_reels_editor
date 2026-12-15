@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Measure a video's editing style so another edit can match it (or check that it did).
-//   node measure.mjs <video> <out-folder> [--url <reference link>]
+//   node measure.mjs <video> <out-folder> [--url <reference link>] [--scene <0-1>]
+// --scene sets the cut threshold (default 0.30). Use 0.12 for reels filmed in one spot, where the
+// background stays the same and only the outfit or pose changes between cuts.
 // Writes <out-folder>/style.json and contact.jpg (1 frame per second, 6 across).
 // Measures: duration, aspect, cut times (scene changes), cuts per 10 s, median / shortest / longest shot,
 // how fast the first cut lands, loudness (LUFS), and silence share. Needs ffmpeg + ffprobe on PATH.
@@ -12,7 +14,13 @@ import { spawnSync } from "node:child_process";
 const args = process.argv.slice(2);
 const urlAt = args.indexOf("--url");
 const url = urlAt >= 0 ? args[urlAt + 1] : null;
-let [video, outDir] = args.filter((a, i) => !a.startsWith("--") && (urlAt < 0 || i !== urlAt + 1));
+const sceneAt = args.indexOf("--scene");
+const sceneThreshold = sceneAt >= 0 ? Number(args[sceneAt + 1]) : 0.3;
+if (!(sceneThreshold > 0 && sceneThreshold < 1)) {
+  console.error("--scene must be a number between 0 and 1");
+  process.exit(1);
+}
+let [video, outDir] = args.filter((a, i) => !a.startsWith("--") && (urlAt < 0 || i !== urlAt + 1) && (sceneAt < 0 || i !== sceneAt + 1));
 if (!outDir) {
   console.error("usage: node measure.mjs <video|-> <out-folder> [--url <link>]");
   process.exit(1);
@@ -36,7 +44,7 @@ const duration = Number(probe.format?.duration) || 0;
 const v = (probe.streams || []).find((s) => s.codec_type === "video") || {};
 
 // Scene changes = cuts. 0.30 catches hard cuts; zoom punches rarely cross it.
-const scenes = run("ffmpeg", ["-hide_banner", "-i", video, "-vf", "select='gt(scene,0.30)',showinfo", "-an", "-f", "null", "-"]).stderr;
+const scenes = run("ffmpeg", ["-hide_banner", "-i", video, "-vf", `select='gt(scene,${sceneThreshold})',showinfo`, "-an", "-f", "null", "-"]).stderr;
 const cuts = [...scenes.matchAll(/pts_time:([\d.]+)/g)].map((m) => Number(m[1])).filter((t) => t > 0.2);
 const bounds = [0, ...cuts, duration];
 const shots = bounds.slice(1).map((t, i) => t - bounds[i]).filter((d) => d > 0.05).sort((a, b) => a - b);
@@ -55,6 +63,7 @@ const style = {
   file: video,
   duration_s: Math.round(duration * 10) / 10,
   aspect: v.width && v.height ? `${v.width}x${v.height}${v.height > v.width ? " (vertical)" : ""}` : null,
+  scene_threshold: sceneThreshold,
   cuts: cuts.length,
   cuts_per_10s: duration ? Math.round((cuts.length / duration) * 100) / 10 : 0,
   median_shot_s: Math.round(median * 100) / 100,
