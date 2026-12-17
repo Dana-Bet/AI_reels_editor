@@ -17,7 +17,9 @@ wants; the owner accepts, changes it differently, or declines with a reason.
 
 ## One content ID, one revision
 
-- Every file in `work/<content-id>/` starts with `content_id: <id> · revision: <n>`.
+- Every file in `work/<content-id>/` starts with `content_id: <id> · revision: <n>`,
+  except the presenter script `script.txt`, which holds only the words Dana says;
+  its revision is the `script:` line at the top of `copy.md`.
   The revision is the one in `work/<id>/request.md` (later `handoff.json`), set by the
   manager.
 - The manager increments the revision when an accepted change alters `copy.md` or

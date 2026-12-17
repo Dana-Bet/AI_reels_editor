@@ -16,7 +16,7 @@ Dana's rules come first, the upstream shape fills the gaps:
 
 | Upstream | Here |
 | --- | --- |
-| 6 to 10 slides | 6 to 8 (`docs/brand.md` carousel template), 10 only when the steps need it. |
+| 6 to 10 slides | The slide count Dana asked for. Without one, 6 to 8 (`docs/brand.md` carousel template). |
 | 1 Cover | Cover: the hook, 6 words or fewer, plus one line of promise. |
 | 2 The stake | "What is it?" slide: explains the basic term (Dana's rule). It must stand on its own, because Instagram can show it first, so open it with why it matters in one line. |
 | 3 to N, one idea per slide | Steps (one step per slide, Dana's real screenshot), then Result and Limits. |
@@ -46,3 +46,7 @@ the rules above shape the words inside them.
 | `/ig-caption` Job B | Not installed. The caption follows `.claude/agents/content-writer.md`: hook in the first line, one ask. |
 | `/ig-human` | `.claude/skills/ig-human/` with its own `STUDIO-ADAPTATION.md`. |
 | "Nothing is uploaded" | Same. Dana posts. |
+| "If the idea is one claim, hand it to `/ig-reel`" | Say so in Open questions; keep the carousel Dana asked for. |
+
+Upstream's claims about dwell time and reshows are its author's, not measured here;
+nothing in this skill is evidence of how a post will perform.

@@ -19,11 +19,14 @@ process.
 
 ## Right-to-left marks
 
-`humanize.py` deletes the left-to-right and right-to-left marks (U+200E, U+200F)
-with the other invisible characters. Run it on plain copy (`copy.md`, captions,
-draft JSON text), never on HTML or rendered files. If a caption line that starts
-with an English word or a number shows in the wrong order in Instagram's preview,
-Dana can add the mark back by hand; say so in the hand-back if it happens.
+Upstream deletes the left-to-right and right-to-left marks with the other invisible
+characters. Here they are needed: they keep a Hebrew line that holds an English word
+or a number in the right order. Studio change in `humanize.py` and `detect.py`: LRM
+(U+200E), RLM (U+200F), ALM (U+061C) and the isolates LRI, RLI, FSI, PDI
+(U+2066-U+2069) are kept and not counted in FINGERPRINT. Zero-width spaces, joiners,
+BOMs, tag characters and the rest are still removed. Run the tools on plain text
+(`script.txt`, captions, copy lines), never on HTML or rendered files; layout
+direction there comes from `dir="rtl"` (`docs/brand.md`).
 
 ## Hebrew check, by hand
 
@@ -42,3 +45,7 @@ Rewrite any of these that appear, keeping the meaning:
 
 Report: artefacts removed by `humanize.py`, FINGERPRINT and BURSTINESS scores,
 lines rewritten by hand. Never claim the text is "undetectable" or "human".
+
+Scores are editing aids. They say nothing about reach, retention, or how a post will
+do on Instagram, and must never be reported as if they did. Editing never changes a
+verified fact or Dana's own words about her experience.

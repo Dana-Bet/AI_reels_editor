@@ -3,7 +3,9 @@ Copied from github.com/Jakeschincariol/instagram-agent-skill, path skills/ig-hum
 
 License: MIT, Copyright (c) 2026 Jake Schincariol (`LICENSE` in this folder).
 
-All files are unchanged.
+`humanize.py` and `detect.py` have one studio change each: Hebrew direction marks
+(LRM, RLM, ALM, isolates U+2066-U+2069) are kept and not scored as artefacts. The
+lines are marked with comments. `SKILL.md` and `slop.json` are unchanged.
 
 Studio rules for using it here (Hebrew, Dana's voice, paths that exist in this
 repository) are in `STUDIO-ADAPTATION.md`. Where the two differ, the adaptation

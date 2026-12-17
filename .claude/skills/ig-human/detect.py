@@ -105,7 +105,9 @@ def check_slop(text, lex):
 
 def check_fingerprint(text):
     """Characters a phone keyboard does not produce."""
-    invisible = sum(1 for c in text if unicodedata.category(c) == "Cf")
+    # AI Content Studio: Hebrew direction marks (LRM, RLM, ALM, isolates) are needed, not artefacts.
+    bidi_keep = {0x200E, 0x200F, 0x061C, 0x2066, 0x2067, 0x2068, 0x2069}
+    invisible = sum(1 for c in text if unicodedata.category(c) == "Cf" and ord(c) not in bidi_keep)
     em = text.count("—")
     curly = sum(text.count(c) for c in "‘’“”")
     ellip = text.count("…")

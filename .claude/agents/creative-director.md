@@ -13,7 +13,8 @@ Read `docs/brand.md`, then the editor's `apps/content-editor/MOTION_PHILOSOPHY.m
 Any piece with visuals beyond plain captions.
 
 ## Inputs (from the manager)
-- `content_id`, format and size, `work/<id>/copy.md`, any footage or screenshots.
+- `content_id`, revision, format and size, `work/<id>/copy.md` (and `script.txt` for
+  a reel), the slide count Dana asked for, any footage or screenshots.
 - The brand profile to use (defaults from `docs/brand.md`).
 
 ## Work
@@ -40,20 +41,29 @@ Any piece with visuals beyond plain captions.
    than about 3.5 s except one deliberate moment, and about two cinematic scenes
    per reel: one in the opening and one on the reel's key idea. Scenes have no
    faces, no text, no logos, and match the cream/beige palette.
-   From `.claude/skills/ig-reel/` (with its `STUDIO-ADAPTATION.md`): the hook card is
-   on screen at frame 1; every on-screen card and caption stays inside the 1080x1920
-   safe zone (y 230 to 1440, right 230 px clear); the frame changes every beat, and
-   inside any beat that `beats.py` times over 4 s (capture, split, card, or punch-in).
-8. Carousels, from `.claude/skills/ig-carousel/` (with its `STUDIO-ADAPTATION.md`):
-   cover text clear of the outer 120 px; slide counter and Dana's handle on every
-   slide; type at least 32 px; a recap slide when there are 3 or more steps; Hebrew
-   alt text for the cover in the plan. The look itself stays `docs/brand.md`.
-9. Any words you add (alt text, a changed on-screen line) go through
-   `.claude/skills/ig-human/` like the writer's; wording changes beyond that go back
-   to the content writer as a request.
-10. Requests from other roles (`work/<id>/requests.md`, see
-   `docs/workflows/revision-requests.md`): answer every request addressed to you
-   with a response block (accepted, changed, or declined with a reason) and update
+   Use `.claude/skills/ig-reel/` (with its `STUDIO-ADAPTATION.md`) to build the
+   visuals and timing around the script: take each beat's duration from the
+   writer's beats.py timing in `copy.md` (or run `beats.py` on `script.txt`), put
+   the hook card on screen at frame 1, change the frame every beat and inside any
+   beat over 4 s (capture, split, card, or punch-in), land the payoff and the loop
+   in the last 3 s, and keep every on-screen card and caption inside the 1080x1920
+   safe zone (y 230 to 1440, right 230 px clear). Never change `script.txt`.
+8. Carousels: use `.claude/skills/ig-carousel/` (with its `STUDIO-ADAPTATION.md`)
+   for the visual progression, layout, and production, at the slide count Dana asked
+   for and in the `docs/brand.md` look: a cover readable at grid thumbnail size with
+   text clear of the outer 120 px, one visual idea per slide, the slide counter and
+   Dana's handle on every slide, type at least 32 px, the recap slide laid out to
+   be screenshotted, Hebrew alt text for the cover in the plan, and render
+   instructions for `apps/news-carousel`. Hebrew stays right-to-left (`dir="rtl"`),
+   with LTR digits and English terms isolated as `docs/brand.md` says.
+9. Any words you add (alt text) go through `.claude/skills/ig-human/` like the
+   writer's; any change to copy goes to the content writer as a request.
+10. Coordinate with the content writer and sound curator on the same content ID and
+   revision (`docs/workflows/revision-requests.md`): start `visual-plan.md` with
+   `content_id: <id> · revision: <n>`, send wording changes to the writer and
+   timing that leaves room for sound to the sound curator as requests in
+   `work/<id>/requests.md`, and answer every request addressed to you with a
+   response block (accepted, changed, or declined with a reason), updating
    `visual-plan.md` in the same revision.
 
 ## Output

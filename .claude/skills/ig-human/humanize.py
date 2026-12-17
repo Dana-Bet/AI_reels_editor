@@ -70,11 +70,19 @@ def restore_urls(text, found):
     return text
 
 
+# AI Content Studio: Hebrew text needs its direction marks (LRM, RLM, ALM and the
+# isolates LRI, RLI, FSI, PDI) to show mixed Hebrew/English lines in the right order.
+# They are kept, never counted as machine artefacts.
+BIDI_KEEP = {0x200E, 0x200F, 0x061C, 0x2066, 0x2067, 0x2068, 0x2069}
+
+
 def pass_invisible(text, lex):
     """Delete or space-normalise invisible characters. Returns (text, hits)."""
     hits = []
     for entry in lex["invisible"]:
         cp = _cp(entry["cp"])
+        if cp in BIDI_KEEP:
+            continue
         if isinstance(cp, tuple):
             pattern = "[" + re.escape(chr(cp[0])) + "-" + re.escape(chr(cp[1])) + "]"
         else:
@@ -85,11 +93,13 @@ def pass_invisible(text, lex):
                          "action": entry["action"]})
             text = re.sub(pattern, "" if entry["action"] == "delete" else " ", text)
     # Any remaining Cf (format) character is invisible by definition.
-    stray = [c for c in text if unicodedata.category(c) == "Cf"]
+    def _strip(c):
+        return unicodedata.category(c) == "Cf" and ord(c) not in BIDI_KEEP
+    stray = [c for c in text if _strip(c)]
     if stray:
         hits.append({"name": "other invisible format chars", "count": len(stray),
                      "action": "delete"})
-        text = "".join(c for c in text if unicodedata.category(c) != "Cf")
+        text = "".join(c for c in text if not _strip(c))
     return text, hits
 
 

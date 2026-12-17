@@ -213,7 +213,7 @@
             "python3"
           ],
           "evidence": null,
-          "notes": "Added 2026-12-17 at Dana's request (MIT, Jake Schincariol). beats.py patched to count Hebrew words; hookscore.py and detect.py's English-only checks are not used on Hebrew. Stays configured until a copy written with them is approved by Dana."
+          "notes": "Added 2026-12-17 at Dana's request (MIT, Jake Schincariol): ig-reel for reel hooks/story/spoken script, ig-carousel for carousel copy, ig-human as the final pass. Reels deliver script.txt (spoken words only) + copy.md (production plan). Studio patches: beats.py counts Hebrew words; humanize.py/detect.py keep Hebrew direction marks. hookscore.py and detect.py's English-only checks are not used on Hebrew. Scores are editing aids only. Demo: project files content-writer/gemini-live-tasks/ig-skills-demo/. Stays configured until Dana approves a copy written with them."
         }
       ]
     },
@@ -284,7 +284,7 @@
             ".claude/skills/ig-reel/ and ig-carousel/ STUDIO-ADAPTATION.md"
           ],
           "evidence": null,
-          "notes": "Added 2026-12-17 at Dana's request: reel safe zone and frame-change rules, carousel grid margin, counter, handle, recap, alt text. Dana's handle is not recorded yet."
+          "notes": "Added 2026-12-17 at Dana's request: ig-reel for visuals and timing around script.txt (beats.py durations, hook card at frame 1, frame change per beat, safe zone); ig-carousel for progression, layout and production at Dana's slide count in the brand.md look. Coordinates with writer and sound curator on one content ID and revision. Dana's Instagram handle is not recorded yet."
         }
       ]
     },
