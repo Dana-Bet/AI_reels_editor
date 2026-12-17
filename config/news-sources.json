@@ -26,10 +26,10 @@
         "provider": "gmail",
         "sender": null,
         "label": null,
-        "query": "from:superhuman newer_than:8d"
+        "query": "from:\"Superhuman AI\" newer_than:8d"
       },
-      "status": "blocked",
-      "notes": "Dana approved read-only Gmail access for this newsletter only (2026-12-17). No Superhuman mail found in Dana's Gmail in the last year: Dana needs to subscribe first, then confirm the sender address and set email.sender. Read only matching messages; never other mail."
+      "status": "configured",
+      "notes": "Dana subscribed 2026-12-17 and approved read-only Gmail access for this newsletter only. The main issue's sender address is not confirmed yet (only sister newsletters' welcome emails had arrived); set email.sender from the first real issue. Read only matching messages; never other mail."
     },
     {
       "name": "Ben's Bites",
