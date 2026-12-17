@@ -13,6 +13,9 @@ brand assets remain unchanged; their inclusion does not grant third-party rights
   The hyperframes, hyperframes-cli, hyperframes-registry, and gsap skill packages
   were bundled with the original workspace from the HyperFrames skill ecosystem.
   The upstream Apache license is included in licenses/HYPERFRAMES-LICENSE.
+- Higgsfield skill `higgsfield-generate` (root `.claude/skills/higgsfield-generate/`):
+  copied unchanged from https://github.com/higgsfield-ai/skills v0.14.0
+  (commit 27000402), MIT. License in licenses/HIGGSFIELD-SKILLS-LICENSE.
 - GSAP is installed from npm; its own license applies. See the license files in
   node_modules/gsap and https://gsap.com/community/standard-license/.
 - Some library styles reference Google Fonts. Font licenses remain with their
