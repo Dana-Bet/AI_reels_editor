@@ -3,6 +3,17 @@
 Turn a talking-head recording into an intentional edit using local HyperFrames
 rendering, transcript-driven cuts, and reusable motion graphics.
 
+## Location
+
+This editor lives at `apps/content-editor/` inside the AI Content Studio
+repository. Every path in this guide is relative to this folder: run npm scripts,
+skills, and HyperFrames from here (or from the repository root with
+`npm --prefix apps/content-editor run <script>`). When the root content manager
+sends a production brief, read its `work/<content-id>/handoff.json`, follow it with
+this guide, and fill in its `result` (see `../../docs/workflows/handoff.md`).
+Brand defaults for AI at Eye Level are in `../../docs/brand.md`; a locked brand
+profile in `raw-media/styles/<brand>/` takes precedence.
+
 ## Runtime routing
 
 `AGENTS.md` and `CLAUDE.md` contain the same standing guide. Keep them synchronized.

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="Video God Mode: Raw footage in. Finished, captioned video out." width="100%">
+  <img src="../../.github/assets/banner.svg" alt="Video God Mode: Raw footage in. Finished, captioned video out." width="100%">
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@
 > **🤖 Pasted this link into Claude or ChatGPT?** AI assistants: read [`docs/AI_GUIDE.md`](https://raw.githubusercontent.com/F0rger123/claude-video-editing-god-mode/main/docs/AI_GUIDE.md) first. It explains what this is in plain words, which questions to ask, and how to set it up step by step. Plain-text index: [`llms.txt`](https://raw.githubusercontent.com/F0rger123/claude-video-editing-god-mode/main/llms.txt).
 
 
-<p align="center"><img src=".github/assets/divider.svg" width="100%" alt=""></p>
+<p align="center"><img src="../../.github/assets/divider.svg" width="100%" alt=""></p>
 
 ## Before / after
 
@@ -75,7 +75,7 @@
 </tr>
 </table>
 
-<p align="center"><img src=".github/assets/divider.svg" width="100%" alt=""></p>
+<p align="center"><img src="../../.github/assets/divider.svg" width="100%" alt=""></p>
 
 ## 01 · What it does
 
@@ -165,7 +165,7 @@ pie title Share of the code, by language
     "Other" : 1.3
 ```
 
-<p align="center"><img src=".github/assets/divider.svg" width="100%" alt=""></p>
+<p align="center"><img src="../../.github/assets/divider.svg" width="100%" alt=""></p>
 
 ## Field manual
 
@@ -258,17 +258,17 @@ ElevenLabs Scribe or OpenAI Whisper for cloud transcription, Kie.ai or Gemini fo
 ## 📜 Credits and license
 
 MIT. Built on the [Herk Edit Kit](https://github.com/nateherkai/herk-edit-kit) by Nate Herk (MIT, plus the
-pipeline grant in [`licenses/PIPELINE-USE-PERMISSION.txt`](licenses/PIPELINE-USE-PERMISSION.txt)) and
-[HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0, [`licenses/HYPERFRAMES-LICENSE`](licenses/HYPERFRAMES-LICENSE)).
-Community skills keep their own licenses (listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). GSAP keeps its own license. Style names such as Vox and
+pipeline grant in [`licenses/PIPELINE-USE-PERMISSION.txt`](../../licenses/PIPELINE-USE-PERMISSION.txt)) and
+[HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0, [`licenses/HYPERFRAMES-LICENSE`](../../licenses/HYPERFRAMES-LICENSE)).
+Community skills keep their own licenses (listed in [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md)). GSAP keeps its own license. Style names such as Vox and
 Kallaway are aesthetic references only, not endorsements. Teaching example videos from the original kit are not
 included; get them from the upstream repository.
 
 ## License
 
-Released under the [MIT License](LICENSE). Use it, fork it, ship it.
+Released under the [MIT License](../../LICENSE). Use it, fork it, ship it.
 
-<p align="center"><img src=".github/assets/divider.svg" width="100%" alt=""></p>
+<p align="center"><img src="../../.github/assets/divider.svg" width="100%" alt=""></p>
 
 <p align="center">
   <sub>Built by <a href="https://github.com/F0rger123"><b>@F0rger123</b></a> · MIT licensed</sub>

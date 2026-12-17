@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "video-editing-god-mode",
-      "source": "./",
+      "source": "./apps/content-editor",
       "description": "16 video editing skills for Claude Code: reels, Shorts, long-form, motion graphics, captions, HyperFrames.",
       "version": "1.0.0",
       "license": "MIT"

@@ -1,0 +1,101 @@
+{
+  "$comment": "Capability registry. Status values: planned (described, not operationally configured), configured (instructions and invocation available, not verified here), verified (the documented operation completed; see evidence), blocked (a named prerequisite is missing or the behavior fails). Update a status only with evidence.",
+  "updated": "2026-12-17",
+  "verification_environment": "Linux container, Node 22.23.5, npm 10.9.9, Google Chrome, ffmpeg 6.1.1. Not yet re-run on the user's own machine.",
+  "manager": {
+    "role": "content-manager",
+    "invocation": "Main Claude Code session started at the repository root, guided by CLAUDE.md",
+    "status": "configured",
+    "notes": "Not an unattended service. Scheduling is future work (apps/content-manager/)."
+  },
+  "agents": [
+    {
+      "name": "news-journalist",
+      "definition": ".claude/agents/news-journalist.md",
+      "invocation": "Claude Code subagent (manager delegates)",
+      "tools": ["Read", "Write", "Grep", "Glob", "WebSearch", "WebFetch"],
+      "outputs": ["work/<content-id>/evidence.md"],
+      "capabilities": [
+        { "id": "verify-public-claims", "status": "configured", "requires": ["Claude Code web tools"], "evidence": null },
+        { "id": "read-selected-newsletter", "status": "blocked", "requires": ["The newsletter to use and how to access it (public URL, saved file, or an approved mail connector)"], "evidence": null }
+      ]
+    },
+    {
+      "name": "technical-guide",
+      "definition": ".claude/agents/technical-guide.md",
+      "invocation": "Claude Code subagent (manager delegates)",
+      "tools": ["Read", "Write", "Grep", "Glob", "WebSearch", "WebFetch"],
+      "outputs": ["work/<content-id>/tutorial.md", "work/<content-id>/evidence.md"],
+      "capabilities": [
+        { "id": "tutorial-brief-from-official-docs", "status": "configured", "requires": ["Claude Code web tools"], "evidence": null },
+        { "id": "reproduce-steps-in-third-party-products", "status": "blocked", "requires": ["A sandbox or account the user approves for testing; none is configured"], "evidence": null }
+      ]
+    },
+    {
+      "name": "feed-analyst",
+      "definition": ".claude/agents/feed-analyst.md",
+      "invocation": "Claude Code subagent (manager delegates)",
+      "tools": ["Read", "Write", "Grep", "Glob", "Bash"],
+      "outputs": ["work/<id>/feed-analysis.md"],
+      "capabilities": [
+        { "id": "analyze-supplied-instagram-export", "status": "blocked", "requires": ["User-supplied Instagram insights export or screenshots in work/<id>/inputs/"], "evidence": null },
+        { "id": "review-reference-accounts", "status": "blocked", "requires": ["config/reference-accounts.json (copy from config/reference-accounts.example.json) with the fixed account list"], "evidence": null }
+      ]
+    },
+    {
+      "name": "content-writer",
+      "definition": ".claude/agents/content-writer.md",
+      "invocation": "Claude Code subagent (manager delegates)",
+      "tools": ["Read", "Write", "Edit", "Grep", "Glob"],
+      "outputs": ["work/<content-id>/copy.md"],
+      "capabilities": [
+        { "id": "hebrew-hooks-copy-captions-cta", "status": "configured", "requires": ["Reviewed evidence or a no-claims statement"], "evidence": null }
+      ]
+    },
+    {
+      "name": "creative-director",
+      "definition": ".claude/agents/creative-director.md",
+      "invocation": "Claude Code subagent (manager delegates)",
+      "tools": ["Read", "Write", "Edit", "Grep", "Glob", "Bash"],
+      "outputs": ["work/<content-id>/visual-plan.md", "work/<content-id>/captures/"],
+      "capabilities": [
+        { "id": "visual-plan-from-editor-library", "status": "configured", "requires": ["apps/content-editor/style-library/registry.json"], "evidence": null },
+        { "id": "website-screenshots", "status": "configured", "requires": ["apps/content-editor/scripts/capture-site.mjs (Playwright Chromium)"], "evidence": null },
+        { "id": "generated-illustrations", "status": "planned", "requires": ["A provider the user approves; paid generation is off by default"], "evidence": null }
+      ]
+    },
+    {
+      "name": "sound-curator",
+      "definition": ".claude/agents/sound-curator.md",
+      "invocation": "Claude Code subagent (manager delegates)",
+      "tools": ["Read", "Write", "Grep", "Glob", "Bash", "WebSearch", "WebFetch"],
+      "outputs": ["work/<content-id>/sound.md"],
+      "capabilities": [
+        { "id": "search-bundled-cc0-library", "status": "verified", "requires": ["apps/content-editor/.claude/skills/editing-videos/library/"], "evidence": "docs/migration.md#validation (search.mjs returned catalog entries after the move)" },
+        { "id": "platform-or-external-music-clearance", "status": "blocked", "requires": ["The user's own check in the platform's music library; licensing cannot be confirmed here"], "evidence": null }
+      ]
+    },
+    {
+      "name": "content-editor",
+      "definition": ".claude/agents/content-editor.md",
+      "implementation": "apps/content-editor/",
+      "invocation": "Claude Code subagent (manager delegates); also direct sessions in apps/content-editor/ and the editor's watched-folder inbox",
+      "tools": ["Bash", "Read", "Write", "Edit", "Glob", "Grep", "Skill"],
+      "outputs": ["apps/content-editor/video-projects/<content-id>/renders/", "work/<content-id>/handoff.json#result"],
+      "capabilities": [
+        { "id": "unit-tests-and-kit-check", "status": "verified", "requires": ["Node >= 22"], "evidence": "docs/migration.md#validation (11/11 tests, 0 kit errors, 0 skill-mirror discrepancies)" },
+        { "id": "create-project-from-starter", "status": "verified", "requires": ["npm ci in apps/content-editor"], "evidence": "docs/migration.md#validation" },
+        { "id": "preflight-and-lint", "status": "verified", "requires": ["hyperframes 0.7.109"], "evidence": "docs/migration.md#validation" },
+        { "id": "render-hyperframes-mp4", "status": "verified", "requires": ["Chrome", "ffmpeg"], "evidence": "docs/migration.md#validation (starter demo identical before/after; PSNR infinite)" },
+        { "id": "render-hebrew-rtl-title-card", "status": "verified", "requires": ["A Hebrew-capable system font on the render machine"], "evidence": "docs/migration.md#validation (examples/handoff demo, frames inspected)" },
+        { "id": "silence-and-mistake-edit-lists", "status": "verified", "requires": ["Word-level transcript JSON"], "evidence": "docs/migration.md#validation (outputs identical before/after)" },
+        { "id": "apply-cuts-with-ffmpeg", "status": "blocked", "requires": ["ffmpeg 7 or newer (uses -/filter_complex); this environment has 6.1.1. Pre-existing, not caused by the move."], "evidence": "docs/migration.md#validation (npm run test:media fails before and after)" },
+        { "id": "local-transcription-whisper", "status": "configured", "requires": ["whisper-cli on PATH or HYPERFRAMES_WHISPER_PATH"], "evidence": null },
+        { "id": "elevenlabs-transcription", "status": "configured", "requires": ["ELEVENLABS_API_KEY (paid); run only with approval"], "evidence": null },
+        { "id": "full-reel-pipeline-short-form-edit-or-ghost-editor", "status": "configured", "requires": ["Footage, transcript, optional Python venvs (ghost-editor setup scripts)"], "evidence": null },
+        { "id": "watched-folder-inbox", "status": "configured", "requires": ["Windows Task Scheduler action updated to apps\\content-editor\\scripts\\drive-inbox-hidden.vbs", "HERK_DRIVE_ROOT in apps/content-editor/.env", "claude.cmd on PATH"], "evidence": null },
+        { "id": "carousel-images", "status": "planned", "requires": ["A carousel template and png-sequence or still export workflow"], "evidence": null }
+      ]
+    }
+  ]
+}

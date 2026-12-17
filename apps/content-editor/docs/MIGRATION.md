@@ -30,4 +30,4 @@ No private workspace history, raw recordings, or credentials were imported.
 
 The original MIT license remains. Imported pipeline material retains its included
 use permission, and third-party licenses remain applicable. See
-[resource notices](../THIRD_PARTY_NOTICES.md).
+[resource notices](../../../THIRD_PARTY_NOTICES.md).

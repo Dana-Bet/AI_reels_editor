@@ -1,0 +1,6 @@
+{
+  "$comment": "Copy to config/reference-accounts.json and list the fixed public reference accounts. Only public post content is analyzed; no private metrics.",
+  "accounts": [
+    { "handle": "example_handle", "platform": "instagram", "why": "What to learn from this account" }
+  ]
+}

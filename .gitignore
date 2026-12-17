@@ -1,0 +1,46 @@
+# AI Content Studio: repository-wide ignore rules.
+# The editor keeps its own detailed rules in apps/content-editor/.gitignore.
+
+# Credentials and local environment files. Commit only *.example files.
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Dependencies, caches, logs.
+node_modules/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Large media, renders, databases, and private working data stay outside Git.
+# Keep them under ignored folders such as apps/content-editor/video-projects/,
+# apps/content-editor/raw-media/, or work/ at the root.
+work/
+tmp/
+renders/
+archives/
+*.db
+*.sqlite
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.zip
+
+# Pre-migration locations of editor data. If they still exist at the root after
+# checking out this branch, move them with scripts/move-editor-local-data.mjs.
+/video-projects/
+/raw-media/

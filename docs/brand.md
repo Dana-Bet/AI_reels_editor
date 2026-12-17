@@ -1,0 +1,80 @@
+# Brand: AI at Eye Level
+
+Shared by every role. Technical text is English; anything the public sees is Hebrew.
+
+## Audience
+
+Hebrew-speaking working women, women in tech, and mothers who want practical
+help with AI. They are busy, capable, and not necessarily technical. They want
+to know what a tool does for them before what it is called.
+
+## Voice (Hebrew public content)
+
+- Clear, warm, specific, and understandable. Talk to one person.
+- Practical relevance first, terminology second. Introduce an English product or
+  technical term once, after explaining what it does.
+- Concrete over hype: a real example, a real step, a real limitation.
+- Calls to action ask for something small and honest (save, try one step,
+  comment with a question). No false urgency.
+- Use gender-inclusive or feminine address consistently within a piece, as the
+  brief specifies. Do not mix forms.
+
+## Visual defaults
+
+These are configurable defaults. An explicit brand profile wins: if
+`apps/content-editor/raw-media/styles/<brand-slug>/` (local, Git-ignored) has a
+locked `captions.md` or `captions.css`, follow it and do not overwrite it.
+
+| Token | Default | Use |
+| --- | --- | --- |
+| `background` | `#F7F1E8` (cream) | Slides, cards, title backgrounds |
+| `surface` | `#FFFBF5` | Panels on the background |
+| `text` | `#1F1A17` (near-black, 15.3:1 on cream) | Body and caption text |
+| `text-muted` | `#5C524B` (6.8:1) | Secondary lines |
+| `accent` | `#D8A7A0` (blush, 1.9:1: decoration only) | Underlines, dividers, shapes; never text |
+| `accent-strong` | `#9E5A52` (4.6:1) | Accent-colored text, such as a key word |
+
+- Hebrew is right-to-left: set `lang="he"` on `<html>` and `dir="rtl"` on each text
+  container. Never put `dir="rtl"` on `<html>`: HyperFrames lint reports it renders a
+  blank video (`html_dir_attribute_breaks_render`). Then
+  right-align by default, and keep Latin product names in their own `<bdi>` or
+  span so punctuation stays in place.
+- Typeface: one Hebrew-capable sans for body and captions. Fonts must be local
+  files with a license that allows video use (see the editor's `raw-media/fonts/`
+  convention). Font availability on the render machine is not yet verified.
+- Accent is restrained: at most one accent element per frame or slide.
+- Captions never cover the mouth and stay inside platform safe areas (editor rule).
+
+## Factual standards
+
+Do not invent, estimate, or imply:
+
+- The user's personal experience, builds, tests, results, or time savings.
+- Product capabilities, prices, plans, or availability.
+- Instagram metrics, or any private data about reference accounts.
+- Music availability, trend status, or licensing clearance.
+
+Every factual claim that reaches public copy carries an evidence reference.
+
+### Evidence records (`work/<content-id>/evidence.md`)
+
+One entry per claim:
+
+```
+- id: E1
+  claim: "<the claim, in English>"
+  source: <primary URL, document title, and date accessed>
+  source_type: primary | secondary
+  status: verified | partially-verified | unverified | contradicted
+  notes: <what was checked, what is still uncertain>
+```
+
+`verified` means the claim was checked against a primary source (official
+announcement, documentation, pricing page, paper, or repository) on the date
+recorded. Secondary coverage alone is at most `partially-verified`.
+
+### Analysis records
+
+Analytics separates three lists: **observations** (directly visible in supplied
+data, with the data file and field), **hypotheses** (interpretations to test),
+and **missing data** (what would be needed to decide).

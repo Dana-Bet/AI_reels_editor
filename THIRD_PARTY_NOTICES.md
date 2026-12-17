@@ -1,5 +1,9 @@
 # Resource provenance
 
+The editor described here lives in `apps/content-editor/`. Paths below such as
+`examples/showcase` and `docs/THIRD_PARTY` are relative to that folder; `LICENSE`
+and `licenses/` are at the repository root.
+
 This kit assembles original workspace workflows, design guidance, templates, and
 card implementations for students. New pipeline resources exclude private source recordings and private reference
 screenshots. The original kit's previously published example media and

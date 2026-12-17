@@ -1,0 +1,26 @@
+{
+  "content_id": "demo-title-card",
+  "revision": 1,
+  "task_type": "title-card",
+  "output_format": { "type": "mp4", "width": 1080, "height": 1920, "duration_s": 4, "quality": "draft" },
+  "brief": "Local demonstration of the manager-to-editor handoff: a branded Hebrew title card with no factual claims.",
+  "copy": {
+    "hook": "בינה מלאכותית בגובה העיניים",
+    "on_screen": ["דוגמה מקומית", "בינה מלאכותית", "בגובה העיניים", "כרטיס כותרת לבדיקת העורך, בלי מידע אמיתי ובלי שירות בתשלום."],
+    "caption": null,
+    "cta": null
+  },
+  "visual": "Use examples/handoff/title-card/ as the composition (index.html and DESIGN.md). Brand defaults from docs/brand.md.",
+  "sound": "none",
+  "evidence": [],
+  "input_assets": ["examples/handoff/title-card/index.html", "examples/handoff/title-card/DESIGN.md"],
+  "output_destination": "apps/content-editor/video-projects/demo-title-card/renders/",
+  "editor_operation": "new-video + replace index.html/DESIGN.md + preflight + hyperframes lint + hyperframes render (draft) + frame inspection",
+  "approvals": { "paid_services": false, "uploads": false, "publish": false },
+  "result": {
+    "status": "pending",
+    "outputs": [],
+    "checks": [],
+    "blockers": []
+  }
+}
