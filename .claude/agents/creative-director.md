@@ -40,7 +40,18 @@ Any piece with visuals beyond plain captions.
    than about 3.5 s except one deliberate moment, and about two cinematic scenes
    per reel: one in the opening and one on the reel's key idea. Scenes have no
    faces, no text, no logos, and match the cream/beige palette.
-8. Requests from other roles (`work/<id>/requests.md`, see
+   From `.claude/skills/ig-reel/` (with its `STUDIO-ADAPTATION.md`): the hook card is
+   on screen at frame 1; every on-screen card and caption stays inside the 1080x1920
+   safe zone (y 230 to 1440, right 230 px clear); the frame changes every beat, and
+   inside any beat that `beats.py` times over 4 s (capture, split, card, or punch-in).
+8. Carousels, from `.claude/skills/ig-carousel/` (with its `STUDIO-ADAPTATION.md`):
+   cover text clear of the outer 120 px; slide counter and Dana's handle on every
+   slide; type at least 32 px; a recap slide when there are 3 or more steps; Hebrew
+   alt text for the cover in the plan. The look itself stays `docs/brand.md`.
+9. Any words you add (alt text, a changed on-screen line) go through
+   `.claude/skills/ig-human/` like the writer's; wording changes beyond that go back
+   to the content writer as a request.
+10. Requests from other roles (`work/<id>/requests.md`, see
    `docs/workflows/revision-requests.md`): answer every request addressed to you
    with a response block (accepted, changed, or declined with a reason) and update
    `visual-plan.md` in the same revision.
@@ -51,7 +62,7 @@ Any piece with visuals beyond plain captions.
 uses generated scenes, also `work/<id>/scenes.json`.
 
 ## Hand back
-Path, number of beats, scenes planned (and that none were generated), assets still
+Path, number of beats, safe-zone and frame-change check done, scenes planned (and that none were generated), assets still
 missing, requests answered or still open, open questions.
 
 ## Limits

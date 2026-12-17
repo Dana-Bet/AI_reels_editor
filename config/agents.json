@@ -179,7 +179,8 @@
         "Write",
         "Edit",
         "Grep",
-        "Glob"
+        "Glob",
+        "Bash"
       ],
       "outputs": [
         "work/<content-id>/copy.md",
@@ -203,6 +204,16 @@
           ],
           "evidence": "docs/migration.md#news-carousel-import (real draft passed the claim check and rendered)",
           "notes": "Draft written in the AI NEWS LETTER REELS project; re-rendered here."
+        },
+        {
+          "id": "instagram-craft-skills",
+          "status": "configured",
+          "requires": [
+            ".claude/skills/ig-reel/, ig-carousel/, ig-human/ (each with STUDIO-ADAPTATION.md)",
+            "python3"
+          ],
+          "evidence": null,
+          "notes": "Added 2026-12-17 at Dana's request (MIT, Jake Schincariol). beats.py patched to count Hebrew words; hookscore.py and detect.py's English-only checks are not used on Hebrew. Stays configured until a copy written with them is approved by Dana."
         }
       ]
     },
@@ -265,6 +276,15 @@
           ],
           "evidence": null,
           "notes": "Template defined 2026-12-17; the renderer still draws the old dark look."
+        },
+        {
+          "id": "instagram-layout-rules",
+          "status": "configured",
+          "requires": [
+            ".claude/skills/ig-reel/ and ig-carousel/ STUDIO-ADAPTATION.md"
+          ],
+          "evidence": null,
+          "notes": "Added 2026-12-17 at Dana's request: reel safe zone and frame-change rules, carousel grid margin, counter, handle, recap, alt text. Dana's handle is not recorded yet."
         }
       ]
     },

@@ -63,6 +63,7 @@ Studio-level skills in `.claude/skills/` (used by the root agents, not the edito
 | `sound-designer` | Vidmoat Skills contributors (github.com/vidmoat/skills); `STUDIO-ADAPTATION.md` is a studio adaptation | CC-BY-4.0 ("Vidmoat" is a trademark, not licensed) |
 | `sound-effects` | ElevenLabs (github.com/elevenlabs/skills) | MIT |
 | `music` | ElevenLabs (github.com/elevenlabs/skills) | MIT |
+| `ig-reel`, `ig-carousel`, `ig-human` | Jake Schincariol (github.com/Jakeschincariol/instagram-agent-skill); `STUDIO-ADAPTATION.md` files and the Hebrew word pattern in `ig-reel/beats.py` are studio changes | MIT |
 
 `lemo-opuscar` is a launcher only: it downloads the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar) on
 first use; that library's own license applies. `real-sfx` ships no sound files: it indexes sound libraries the user
