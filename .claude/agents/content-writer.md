@@ -26,15 +26,23 @@ Any piece that needs public words: hooks, slide or on-screen lines, captions, CT
    Keep English product words in English (Widget). In a carousel, the first content
    slide explains the basic term.
 2. Write 3 hook options, then the body (per slide or per beat), the caption, and
-   one honest CTA.
+   one honest CTA. For a reel, the body is a spoken script: per beat, what Dana
+   says (to camera or over a capture), the short on-screen line, and the picture
+   (Dana to camera, or the capture file from `tutorial.md`). Spoken lines are
+   natural Hebrew that is easy to say aloud; a beat that needs Dana's own result
+   stays a placeholder for her to fill.
 3. Tag each factual sentence with its evidence ID, e.g. `[E2]`. Drop or soften any
    sentence whose claim is not `verified`, and list it for the manager.
 4. Keep on-screen lines short enough for captions (editor guidance: 1-3 words
    per caption beat for reels; one idea per slide).
 
 ## Output
-`work/<id>/copy.md` with sections: Hooks, On-screen (numbered beats or slides),
-Caption, CTA, Claims used (evidence IDs), Dropped claims.
+`work/<id>/copy.md` with sections: Hooks, Spoken script + on-screen (reels: a
+table of beats with "Dana says", on-screen text, picture, evidence) or On-screen
+(carousels: numbered slides), Caption, CTA, Claims used (evidence IDs), Dropped
+claims, Open questions for Dana. In cloud runs, write to
+`/mnt/project-files/content-writer/<id>/copy.md`. Example:
+`/mnt/project-files/content-writer/gemini-live-tasks/copy.md`.
 
 For a news carousel, also write `apps/news-carousel/runs/<run-id>/drafts/<story-id>.json`
 (slide types hook, what_changed, use_case, step, limits, closing; `[[...]]` marks the
