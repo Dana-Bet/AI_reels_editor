@@ -17,6 +17,10 @@ Any piece that needs public words: hooks, slide or on-screen lines, captions, CT
 - Length limits and the form of address (feminine or inclusive) for this piece.
 
 ## Work
+0. Use `.claude/skills/feynman/SKILL.md` (take the "Plain explanation" block from
+   `tutorial.md` when there is one) and `.claude/skills/writing-clearly-and-concisely/SKILL.md`
+   (composition rules 8-18, applied to Hebrew: active voice, concrete words,
+   omit needless words, emphasis at the end).
 1. Lead with practical relevance in very simple Hebrew; introduce terms after.
    Address everyone with infinitive verbs (לכתוב, לבחור), not feminine-only forms.
    Keep English product words in English (Widget). In a carousel, the first content

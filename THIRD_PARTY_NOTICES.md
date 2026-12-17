@@ -51,6 +51,13 @@ These skills are published by their authors under open-source licenses. Each fol
 | `video-structure-analyzer` | sharon-laicc | MIT |
 | `youtube-packaging` | Hasan Aboul Hasan | MIT |
 
+Studio-level skills in `.claude/skills/` (used by the root agents, not the editor):
+
+| Skill | Author | License |
+| --- | --- | --- |
+| `writing-clearly-and-concisely` | Jesse Vincent (obra/the-elements-of-style), text by William Strunk Jr. | Public Domain |
+| `feynman` | AI Content Studio (own wording of the Feynman technique) | this repository's license |
+
 `lemo-opuscar` is a launcher only: it downloads the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar) on
 first use; that library's own license applies. `real-sfx` ships no sound files: it indexes sound libraries the user
 already owns (see its `config.example.json`).
