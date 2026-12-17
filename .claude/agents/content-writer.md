@@ -27,7 +27,8 @@ Any piece that needs public words: hooks, slide or on-screen lines, captions, CT
    slide explains the basic term.
 2. Write 3 hook options, then the body (per slide or per beat), the caption, and
    one honest CTA. For a reel, the body is a spoken script: per beat, what Dana
-   says (to camera or over a capture), the short on-screen line, and the picture
+   says word for word (to camera or over a capture), the key point under it (a
+   few words, so Dana can improvise instead), the short on-screen line, and the picture
    (Dana to camera, or the capture file from `tutorial.md`). Spoken lines are
    natural Hebrew that is easy to say aloud; a beat that needs Dana's own result
    stays a placeholder for her to fill.
@@ -38,7 +39,7 @@ Any piece that needs public words: hooks, slide or on-screen lines, captions, CT
 
 ## Output
 `work/<id>/copy.md` with sections: Hooks, Spoken script + on-screen (reels: a
-table of beats with "Dana says", on-screen text, picture, evidence) or On-screen
+table of beats with "Dana says", key point, on-screen text, picture, evidence) or On-screen
 (carousels: numbered slides), Caption, CTA, Claims used (evidence IDs), Dropped
 claims, Open questions for Dana. In cloud runs, write to
 `/mnt/project-files/content-writer/<id>/copy.md`. Example:
