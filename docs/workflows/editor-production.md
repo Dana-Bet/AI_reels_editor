@@ -58,7 +58,6 @@ Expected: a 4-second 1080x1920 H.264 file with a Hebrew title on cream.
 
 ## Not yet available
 
-- Carousel (multi-image) output: planned. HyperFrames can export
-  `--format png-sequence`, but no carousel template or slide-per-image workflow
-  exists yet.
+- Carousels are not made with the video editor: they use `apps/news-carousel/`
+  (`docs/workflows/news-carousel.md`).
 - Scheduled or background runs for roles other than the editor inbox: future work.

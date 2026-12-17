@@ -1,5 +1,9 @@
 # AI News Carousel Studio
 
+Part of AI Content Studio at `apps/news-carousel/`, imported from the "AI NEWS LETTER REELS"
+Claude project. The manager-side procedure, including a manual run with real
+evidence and drafts, is in `../../docs/workflows/news-carousel.md`.
+
 Hebrew Instagram carousels for "AI בגובה העיניים | מה חדש ולמה זה מעניין אותך".
 One verified story → six 1080×1350 PNG slides, caption, content.json, sources.json, preview.html.
 
@@ -26,6 +30,9 @@ One verified story → six 1080×1350 PNG slides, caption, content.json, sources
 npm install            # puppeteer-core + fonts; uses system Chrome (set CHROME_PATH if elsewhere)
 npm run demo           # renders output/<story-id>/..., review page at output/index.html
 npm test               # 8 failure-path tests
+# manual run with facts fetched from primary sources and text written in a session:
+node src/cli.js run --config runs/<run>/config.json --input runs/<run>/newsletter.html \
+  --evidence runs/<run>/evidence.json --drafts runs/<run>/drafts
 ```
 
 Outputs per story: `slides/01..06.png`, `caption.txt`, `content.json` (editable text), `sources.json` (status, sources, claim map), `preview.html`, `slides.html` (editable source of the PNGs).

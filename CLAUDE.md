@@ -21,6 +21,8 @@ Write technical instructions and documentation in English. Public-facing content
 | Path | What it is |
 | --- | --- |
 | `apps/content-editor/` | The existing video editor (HyperFrames, GSAP, ffmpeg, 17 skills). Its `CLAUDE.md`, `README.md`, and `docs/` are authoritative for editing. |
+| `apps/news-carousel/` | Hebrew Instagram carousel renderer imported from the AI NEWS LETTER REELS project (Node, Puppeteer, bundled fonts). Procedure: `docs/workflows/news-carousel.md`. |
+| `config/news-sources.json` | Newsletters the research roles read. |
 | `.claude/agents/` | Specialist subagents (one file per role). |
 | `config/agents.json` | Capability registry: what each role can do and its real status. Update it when a check passes or fails. |
 | `docs/brand.md` | Audience, voice, visual defaults, factual standards. Read before any brief. |
@@ -82,6 +84,8 @@ npm --prefix apps/content-editor test        # editor unit tests
 npm --prefix apps/content-editor run check   # editor kit check (skills, cards, secrets, syntax)
 node scripts/check-studio.mjs                # manager layer check (agents, registry, paths)
 npm --prefix apps/content-editor run new-video -- <slug>
+npm --prefix apps/news-carousel ci           # carousel renderer dependencies
+npm --prefix apps/news-carousel test         # carousel failure-path tests
 ```
 
 Rendering runs from the project folder, as the editor's guide requires:

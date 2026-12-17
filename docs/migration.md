@@ -1,6 +1,6 @@
 # Migration: AI_reels_editor -> AI Content Studio
 
-Date: 2026-12-17. Branch: `refactor/content-studio` (local; not pushed).
+Date: 2026-12-17. Branch: `refactor/content-studio` (pushed to origin; no pull request yet).
 Base: `main` at `14e9926` ("trend-style-copy: add --scene threshold to measure.mjs").
 
 The editor's own earlier history note is kept at
@@ -138,6 +138,53 @@ Findings:
   calls, local whisper (not installed here), ghost-editor Python setups,
   `drive-inbox.mjs`, Playwright site capture.
 
+## News carousel import
+
+Date: 2026-12-17. Source: Dana's export of the "AI NEWS LETTER REELS" Claude
+project (`ai-news-carousel-studio/`, `PROJECT_NOTES.md`, and the project brief).
+
+What it was: a working Node app (Puppeteer-core with system Chrome, `@fontsource`
+fonts, `node:test`) that turns a newsletter story into a verified Hebrew
+1080x1350 carousel, plus the brief for a news-checking agent and a list of three
+newsletters. It is the "agent that checks news on the sites we defined": the
+checking itself ran in Claude sessions (web fetch of the feed and the primary
+source), and the app stores, dedupes, checks claims, and renders.
+
+Decisions:
+
+- Imported as a second app, `apps/news-carousel/` (commit "Import the AI News
+  Carousel Studio"), code unchanged, with its own `package.json` and lockfile. It
+  was not merged into the video editor: different renderer, different output, and
+  no shared code yet. No new framework or package manager.
+- Not imported into Git: `output/`, `output-real/`, `runs/` (newsletter extracts,
+  Dana's own photos and phone screenshots), `node_modules/`. They are ignored by
+  `apps/news-carousel/.gitignore`; Dana keeps the originals.
+- The site list became `config/news-sources.json`. The agent behavior was merged
+  into the existing roles instead of a new agent: `news-journalist` (sources,
+  dates, dedupe, `newsletter.html` and `evidence.json`), `technical-guide`
+  (Superhuman AI and Ben's Bites as tool leads, real screenshots), `content-writer`
+  (writing rules, draft JSON), `creative-director` (carousel style), and
+  `content-editor` (runs the carousel app). No duplicate names.
+- `PROJECT_NOTES.md` rules were added to `docs/brand.md`: infinitive verbs for an
+  audience of women and men, English words in English, first slide explains the
+  term, real screenshots only, and the existing carousel style, which takes
+  precedence over the cream defaults for carousels.
+
+Validation (same container as above):
+
+| Check | Result |
+| --- | --- |
+| `npm --prefix apps/news-carousel ci` | 31 packages from the lockfile |
+| `npm --prefix apps/news-carousel test` | 8/8 pass (includes the real-renderer Hebrew overflow test) |
+| `npm --prefix apps/news-carousel run demo` | fictional demo story `ready`, 6 PNGs |
+| Real run re-render (`runs/2026-12-17-rundown`, Claude Home Screen widgets) with `--input/--evidence/--drafts` | `ready`; all 8 slides pixel-identical to the exported originals (PSNR = inf); slides 1 and 4 inspected |
+| `node scripts/check-studio.mjs` | 0 errors |
+
+Not tested here: RSS fetch (the feed hosts are not reachable from this
+environment), Gmail access for Superhuman AI (needs the sender or label and
+Dana's approval), the Claude API writer and Higgsfield (not wired; mock only), and
+scheduling (not active).
+
 ## Your local checkout
 
 Git does not move ignored files. After `git switch refactor/content-studio`:
@@ -155,12 +202,19 @@ Git does not move ignored files. After `git switch refactor/content-studio`:
    root sessions; copy it into `apps/content-editor/.claude/` only if you start
    sessions there.
 
+6. For carousels, copy `runs/` (and `output-real/` if you want the earlier
+   renders) from your AI NEWS LETTER REELS export into `apps/news-carousel/`. Git
+   ignores both; then run `npm --prefix apps/news-carousel ci`.
+
 Switching back to `main` before step 2 is safe; after step 2, move the data back
 the same way (or keep working on the branch).
 
-## Remote follow-ups (for your review; nothing was changed remotely)
+## Remote follow-ups (for your review)
 
-1. Push the branch and open a pull request into `main`.
+The only remote change so far: the `refactor/content-studio` branch was pushed on
+2026-12-17 with Dana's approval. `main`, settings, and the repository name are unchanged.
+
+1. Open a pull request from `refactor/content-studio` into `main`.
 2. Rename `Dana-Bet/AI_reels_editor` to `ai-content-studio` (Settings > General).
    GitHub redirects the old URL for clones and the web; then run
    `git remote set-url origin https://github.com/Dana-Bet/ai-content-studio.git`.

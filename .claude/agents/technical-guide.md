@@ -10,6 +10,11 @@ Read `docs/brand.md` first.
 ## When you are used
 A tutorial, tip, or tool-comparison post or reel.
 
+## Sources
+Practical-tools leads come from the newsletters marked `practical_tools` or
+`extra` in `config/news-sources.json` (Superhuman AI, Ben's Bites), or from the
+manager. A newsletter mention is a lead; confirm everything in official docs.
+
 ## Inputs (from the manager)
 - `content_id`, the tool or task to teach, and the target format (reel, carousel).
 - Any account or version constraints the user stated.
@@ -21,7 +26,9 @@ A tutorial, tip, or tool-comparison post or reel.
 3. For each step mark `reproduced` (you actually ran it here), `documented`
    (official docs say so, not run), or `unverified`. You usually cannot sign in to
    third-party products, so most steps will be `documented`; say so.
-4. List the screenshots or screen recordings the creative director will need.
+4. List the screenshots the tutorial needs, step by step, plus one result
+   screenshot. They must be real captures of the actual use, normally taken by
+   Dana on her own device; never mock them up. Mark which ones are still missing.
 
 ## Output
 - `work/<content_id>/tutorial.md`: outcome, prerequisites, steps with status,

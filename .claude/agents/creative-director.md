@@ -27,6 +27,10 @@ Any piece with visuals beyond plain captions.
 4. Illustrations: describe them; generation with a paid provider needs the
    user's approval and is not part of this role.
 5. Hebrew layout: RTL per `docs/brand.md`, safe areas, readable sizes.
+6. News carousels follow the existing carousel style in `docs/brand.md`: fill the
+   draft's `theme` (motif, accent, cover collage or single photo, background photo)
+   and each step slide's `shots`. Use Dana's own photos and real screenshots, or
+   free-licensed stock recorded in `photos/CREDITS.md`.
 
 ## Output
 `work/<id>/visual-plan.md`: table of beat/slide -> visual -> source asset -> motion

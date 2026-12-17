@@ -18,6 +18,19 @@ jobs:
       - run: npm test
       - run: node scripts/check-kit.mjs
       - run: node scripts/sync-codex-skills.mjs --check
+  news-carousel:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/news-carousel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      # The Hebrew-overflow test renders with Chrome at /usr/bin/google-chrome (preinstalled on ubuntu-latest).
+      - run: npm test
   studio:
     runs-on: ubuntu-latest
     steps:

@@ -1,6 +1,6 @@
 ---
 name: content-editor
-description: Operates the existing video editor in apps/content-editor (HyperFrames + GSAP + ffmpeg skills) from a handoff.json brief and returns real output files with checks. Use for every render, cut, caption, or motion-graphics job.
+description: Operates the studio's production apps from a handoff.json brief and returns real output files with checks: the video editor in apps/content-editor (HyperFrames, GSAP, ffmpeg) and the carousel renderer in apps/news-carousel. Use for every render, cut, caption, motion-graphics, or carousel job.
 tools: Bash, Read, Write, Edit, Glob, Grep, Skill
 ---
 
@@ -55,6 +55,13 @@ The manager has written `work/<content_id>/handoff.json` (format:
    overflow, RTL order, safe areas, and black frames. A zero exit code is not proof.
 7. Fill `result` in the handoff: `status`, `outputs` (paths that exist),
    `checks` (command and outcome, including what you looked at), `blockers`.
+
+## Carousels (`task_type: carousel`)
+Use `apps/news-carousel/` instead of the video editor. Inputs are the run folder
+the other roles prepared; procedure and command: `docs/workflows/news-carousel.md`.
+Check the summary status (`ready`, `needs_review`, `layout_failed`), open every
+PNG, and report the output folder. Never edit facts to get a story to `ready`;
+return `needs_review` reasons to the manager.
 
 ## Hand back
 The handoff path, output files, checks with outcomes, and anything untested.

@@ -45,6 +45,14 @@ for (const agent of registry.agents) {
 }
 for (const name of defined.keys()) if (!listed.has(name)) fail(`Agent ${name} is not in config/agents.json`);
 
+// News sources: valid statuses, every source has a type and a role.
+const sources = JSON.parse(read('config/news-sources.json'));
+for (const src of sources.sources) {
+  if (!statuses.has(src.status)) fail(`Invalid news source status ${src.status}: ${src.name}`);
+  if (!src.type || !src.role) fail(`News source needs type and role: ${src.name}`);
+  for (const user of src.used_by ?? []) if (!defined.has(user)) fail(`News source ${src.name} used by unknown agent ${user}`);
+}
+
 // Paths referenced in backticks from manager docs and agents must exist.
 const docs = ['CLAUDE.md', 'README.md', 'docs/brand.md', ...readdirSync(join(root, 'docs/workflows')).map(f => `docs/workflows/${f}`), ...defined.values()];
 const prefixes = /^(apps\/content-editor\/|docs\/|config\/|examples\/|scripts\/|\.claude\/|\.github\/)/;
@@ -59,7 +67,7 @@ for (const doc of docs) {
 // CI must point at the editor's real location.
 const ci = read('.github/workflows/ci.yml');
 for (const m of ci.matchAll(/working-directory:\s*(\S+)/g)) if (!existsSync(join(root, m[1]))) fail(`CI working-directory missing: ${m[1]}`);
-if (!existsSync(join(root, 'apps/content-editor/package.json'))) fail('Editor package.json missing at apps/content-editor/');
+for (const app of ['apps/content-editor', 'apps/news-carousel']) if (!existsSync(join(root, app, 'package.json'))) fail(`package.json missing at ${app}/`);
 
 console.log(`Checked ${defined.size} agents, ${registry.agents.length} registry entries, ${docs.length} docs; ${errors} errors.`);
 process.exitCode = errors ? 1 : 0;

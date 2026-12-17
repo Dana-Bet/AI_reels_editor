@@ -16,8 +16,15 @@ to know what a tool does for them before what it is called.
 - Concrete over hype: a real example, a real step, a real limitation.
 - Calls to action ask for something small and honest (save, try one step,
   comment with a question). No false urgency.
-- Use gender-inclusive or feminine address consistently within a piece, as the
-  brief specifies. Do not mix forms.
+- Address everyone, women and men: avoid feminine-only verbs and use the
+  infinitive instead (לכתוב, לבחור, לבקש). (Rule from the AI NEWS LETTER REELS project.)
+- English product and technical words stay in English letters (Widget, not
+  ווידג'ט), isolated so punctuation stays in place.
+- Very simple language. In a carousel, the first content slide explains the basic
+  term (for example "מה זה Widget?").
+- Tutorials use real screenshots of the actual use (Dana's own) and end with a
+  result slide. Never invent or mock up screenshots.
+- First-person experience ("ניסיתי") only when Dana supplied it for that piece.
 
 ## Visual defaults
 
@@ -44,6 +51,23 @@ locked `captions.md` or `captions.css`, follow it and do not overwrite it.
   convention). Font availability on the render machine is not yet verified.
 - Accent is restrained: at most one accent element per frame or slide.
 - Captions never cover the mouth and stay inside platform safe areas (editor rule).
+
+### Carousel style (existing explicit setting)
+
+The news carousels already have an approved look, implemented in
+`apps/news-carousel/src/render.js`; it takes precedence over the defaults above
+for carousels:
+
+- 1080x1350 slides with a slide counter.
+- Cover: darkened 2x2 collage (Dana's photo, computer on a desk, street with
+  people, planner) or one darkened photo; white Hebrew headline with one word in
+  italic serif (Bellefair) and a handwritten subline (Amatic SC). Fonts are bundled
+  through `@fontsource` packages (Heebo, Frank Ruhl Libre, Bellefair, Amatic SC,
+  Assistant, Rubik), so rendering does not depend on system fonts.
+- Inner slides: one blurred, darkened desk photo as background, headline with a
+  coral highlight on the `[[marked]]` phrase, a white card in the center.
+- Style reference: @lazyscaler (style only, never content).
+- Photos: Dana's own, or free Unsplash images with credits in `photos/CREDITS.md`.
 
 ## Factual standards
 

@@ -9,7 +9,7 @@ plus its skills) and does not replace it. Example:
 | --- | --- |
 | `content_id` | Kebab-case ID; also the editor project slug. |
 | `revision` | Integer, starts at 1. Increment for every re-cut. |
-| `task_type` | `reel-edit`, `motion-graphic`, `title-card`, `carousel` (planned), ... |
+| `task_type` | `reel-edit`, `motion-graphic`, `title-card`, `carousel` (rendered by `apps/news-carousel/`; put the run folder in `input_assets`), ... |
 | `output_format` | Container, size, duration or slide count, e.g. `{ "type": "mp4", "width": 1080, "height": 1920 }`. |
 | `brief` | One paragraph: goal, audience, the single takeaway. |
 | `copy` | Hebrew text exactly as it should appear: `hook`, `on_screen` lines, `caption`, `cta`. |
