@@ -255,6 +255,7 @@
       "tools": [
         "Read",
         "Write",
+        "Edit",
         "Grep",
         "Glob",
         "Bash",
@@ -262,9 +263,37 @@
         "WebFetch"
       ],
       "outputs": [
-        "work/<content-id>/sound.md"
+        "work/<content-id>/sound.md",
+        "work/<content-id>/requests.md (requests only)",
+        "work/<content-id>/audio/ (approved generation only)"
       ],
       "capabilities": [
+        {
+          "id": "timed-reel-sound-plan",
+          "status": "configured",
+          "requires": [
+            "work/<id>/copy.md and work/<id>/visual-plan.md",
+            "sound-designer skill + STUDIO-ADAPTATION.md"
+          ],
+          "evidence": null,
+          "notes": "Planning example only so far (not run as a subagent on a real piece)."
+        },
+        {
+          "id": "carousel-music-recommendations",
+          "status": "configured",
+          "requires": [
+            "Bundled CC0 library"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "revision-requests-to-writer-and-director",
+          "status": "configured",
+          "requires": [
+            "The manager relays requests and responses (docs/workflows/revision-requests.md); no native agent-to-agent messaging in this runtime"
+          ],
+          "evidence": null
+        },
         {
           "id": "search-bundled-cc0-library",
           "status": "verified",
@@ -280,7 +309,33 @@
             "The user's own check in the platform's music library; licensing cannot be confirmed here"
           ],
           "evidence": null
+        },
+        {
+          "id": "generate-sound-effects-elevenlabs",
+          "status": "blocked",
+          "requires": [
+            "ELEVENLABS_API_KEY with sound-effects access on the machine that runs it (not set in the cloud container; Dana's machine unchecked)",
+            "Network access to api.elevenlabs.io (refused in the cloud container on 2026-12-17)",
+            "approvals.elevenlabs_audio in handoff.json (paid)"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "generate-music-elevenlabs",
+          "status": "blocked",
+          "requires": [
+            "ELEVENLABS_API_KEY with music access on the machine that runs it",
+            "Network access to api.elevenlabs.io",
+            "approvals.elevenlabs_audio in handoff.json (paid)"
+          ],
+          "evidence": null,
+          "notes": "The ElevenLabs connector in the claude.ai directory manages voice agents; it does not offer music or sound effects."
         }
+      ],
+      "skills": [
+        ".claude/skills/sound-designer/ (with STUDIO-ADAPTATION.md)",
+        ".claude/skills/sound-effects/",
+        ".claude/skills/music/"
       ]
     },
     {
