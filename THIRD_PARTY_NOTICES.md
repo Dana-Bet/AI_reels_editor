@@ -60,6 +60,9 @@ Studio-level skills in `.claude/skills/` (used by the root agents, not the edito
 | --- | --- | --- |
 | `writing-clearly-and-concisely` | Jesse Vincent (obra/the-elements-of-style), text by William Strunk Jr. | Public Domain |
 | `feynman` | AI Content Studio (own wording of the Feynman technique) | this repository's license |
+| `sound-designer` | Vidmoat Skills contributors (github.com/vidmoat/skills); `STUDIO-ADAPTATION.md` is a studio adaptation | CC-BY-4.0 ("Vidmoat" is a trademark, not licensed) |
+| `sound-effects` | ElevenLabs (github.com/elevenlabs/skills) | MIT |
+| `music` | ElevenLabs (github.com/elevenlabs/skills) | MIT |
 
 `lemo-opuscar` is a launcher only: it downloads the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar) on
 first use; that library's own license applies. `real-sfx` ships no sound files: it indexes sound libraries the user

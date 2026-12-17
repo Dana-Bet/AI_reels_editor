@@ -14,7 +14,7 @@ plus its skills) and does not replace it. Example:
 | `brief` | One paragraph: goal, audience, the single takeaway. |
 | `copy` | Hebrew text exactly as it should appear: `hook`, `on_screen` lines, `caption`, `cta`. |
 | `visual` | Instructions from the creative director, or a path to `visual-plan.md`. |
-| `sound` | Direction or a path to `sound.md`; `"none"` is valid (editor default: no music unless asked). |
+| `sound` | Direction or a path to `sound.md` (its `revision` must equal this handoff's); `"none"` is valid (editor default: no music unless asked). Generated audio needs `approvals.elevenlabs_audio` naming what may be generated. |
 | `evidence` | List of evidence IDs (from `evidence.md`) behind on-screen claims. |
 | `input_assets` | Existing files with paths relative to the repository root (footage, screenshots, logos). |
 | `output_destination` | Where renders go; default `apps/content-editor/video-projects/<content_id>/renders/`. |

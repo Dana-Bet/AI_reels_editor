@@ -14,13 +14,16 @@ Check `config/agents.json` before relying on a capability.
 | Re-cut or revise an existing output | owner of the issue -> `content-editor` | Increment `revision` in the handoff. |
 | "What is working on my feed?" | `feed-analyst` | Weekly, from the official Instagram API (`docs/workflows/feed-analysis.md`). No scraping. |
 | Hooks, captions, or CTA only | `content-writer` | Provide verified facts or say there are none. |
-| Music or sound direction for a reel | `sound-curator` | Bundled CC0 library first; anything else is marked unverified for licensing. |
+| Music recommendation for a static carousel | `content-writer` + `creative-director` outputs -> `sound-curator` | Optional; recommendations only, no timing or files. |
+| Sound plan for a reel (explicitly requested) | `content-writer` -> `creative-director` -> `sound-curator` <-> owners via the manager (`docs/workflows/revision-requests.md`) -> `content-editor` | Timed music and effects plan; Dana prefers subtle everyday sounds. Bundled CC0 library first; external music stays unverified. |
+| Generate sound effects or music files | `sound-curator` (ElevenLabs skills) | Only when the task asks for files, `approvals` names it, and `ELEVENLABS_API_KEY` is configured. |
 
 ## Hand-back rules
 
 - Every specialist writes its file in `work/<content-id>/` and replies with:
   the path, a 3-5 line summary, open questions for the manager, and blockers.
-- A specialist that needs information from another role asks the manager; it
+- A specialist that needs information or a change from another role writes a
+  request in `work/<id>/requests.md` and hands back; the manager delivers it. It
   does not invoke another agent.
 - The manager reviews before the next role starts. A factual gap returns to the
   research role that owns it.
@@ -36,6 +39,8 @@ Check `config/agents.json` before relying on a capability.
 | `work/<id>/copy.md` | `content-writer` |
 | `work/<id>/visual-plan.md` | `creative-director` |
 | `work/<id>/sound.md` | `sound-curator` |
+| `work/<id>/requests.md` | any specialist appends requests; the owner appends responses (`docs/workflows/revision-requests.md`) |
+| `work/<id>/audio/` | `sound-curator`, only for approved ElevenLabs generation |
 | `work/<id>/handoff.json` | manager, then `content-editor` fills `result` |
 
 Content IDs are lowercase kebab-case with a date prefix, for example
