@@ -11,7 +11,7 @@ Check `config/agents.json` before relying on a capability.
 | Tool tutorial (reel or carousel) | `technical-guide` -> `content-writer` -> `creative-director` -> (`sound-curator` for reels) -> `content-editor` | Steps the guide could not reproduce are labeled as such. Needs Dana's real screenshots and a result slide. |
 | Edit the user's own talking-head footage | `content-editor` (optionally `content-writer` for hook and caption text) | Editor skills handle cuts, captions, motion, and SFX. |
 | Re-cut or revise an existing output | owner of the issue -> `content-editor` | Increment `revision` in the handoff. |
-| "What is working on my feed?" | `feed-analyst` | Needs the user's exported data. No scraping or account connection. |
+| "What is working on my feed?" | `feed-analyst` | Weekly, from the official Instagram API (`docs/workflows/feed-analysis.md`). No scraping. |
 | Hooks, captions, or CTA only | `content-writer` | Provide verified facts or say there are none. |
 | Music or sound direction for a reel | `sound-curator` | Bundled CC0 library first; anything else is marked unverified for licensing. |
 
@@ -31,7 +31,7 @@ Check `config/agents.json` before relying on a capability.
 | `work/<id>/request.md` | manager: the outcome, audience, platform, constraints |
 | `work/<id>/evidence.md` | `news-journalist` or `technical-guide` |
 | `work/<id>/tutorial.md` | `technical-guide` |
-| `work/<id>/feed-analysis.md` | `feed-analyst` |
+| `work/feed-<date>/feed-analysis.md` | `feed-analyst` |
 | `work/<id>/copy.md` | `content-writer` |
 | `work/<id>/visual-plan.md` | `creative-director` |
 | `work/<id>/sound.md` | `sound-curator` |

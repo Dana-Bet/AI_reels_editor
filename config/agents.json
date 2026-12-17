@@ -130,14 +130,15 @@
         "Bash"
       ],
       "outputs": [
-        "work/<id>/feed-analysis.md"
+        "work/feed-<YYYY-MM-DD>/feed-analysis.md"
       ],
       "capabilities": [
         {
-          "id": "analyze-supplied-instagram-export",
+          "id": "pull-own-results-instagram-api",
           "status": "blocked",
           "requires": [
-            "User-supplied Instagram insights export or screenshots in work/<id>/inputs/"
+            "Creator account (Dana switching 2026-12-17)",
+            "IG_ACCESS_TOKEN and IG_USER_ID secrets (docs/workflows/feed-analysis.md)"
           ],
           "evidence": null
         },
@@ -145,7 +146,25 @@
           "id": "review-reference-accounts",
           "status": "blocked",
           "requires": [
-            "config/reference-accounts.json (copy from config/reference-accounts.example.json) with the fixed account list"
+            "config/reference-accounts.json (2 accounts set)",
+            "Same token: Business Discovery via graph.facebook.com"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "measure-cinematic-scenes",
+          "status": "configured",
+          "requires": [
+            "media_url from Business Discovery",
+            "ffmpeg + trend-style-copy measure.mjs"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "analyze-supplied-instagram-export",
+          "status": "configured",
+          "requires": [
+            "Optional screenshots or exports in work/feed-<date>/inputs/"
           ],
           "evidence": null
         }
