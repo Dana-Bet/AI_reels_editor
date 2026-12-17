@@ -1,0 +1,84 @@
+{
+  "mode": "demo",
+  "series": "AI בגובה העיניים | מה חדש ולמה זה מעניין אותך",
+  "source": {
+    "type": "manual",
+    "manual_path": "fixtures/demo-newsletter.html"
+  },
+  "schedule": {
+    "enabled": false,
+    "interval_minutes": 60
+  },
+  "storage": {
+    "state_path": "data/state.json",
+    "output_dir": "output"
+  },
+  "illustrations": {
+    "provider": "none",
+    "enabled": false
+  },
+  "budget": {
+    "currency_units": {
+      "higgsfield_credits": "credits",
+      "anthropic_usd": "USD"
+    },
+    "per_item": {
+      "credits": 0,
+      "USD": 0
+    },
+    "daily": {
+      "credits": 0,
+      "USD": 0
+    },
+    "monthly": {
+      "credits": 0,
+      "USD": 0
+    }
+  },
+  "_secrets": "Never put keys here. Use env vars: ANTHROPIC_API_KEY, HIGGSFIELD_* (only if illustrations are enabled).",
+  "live_sources": [
+    {
+      "name": "The Rundown AI",
+      "role": "news",
+      "type": "rss",
+      "rss_url": "https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml",
+      "_status": "feed found via feeder.co listing, not fetched from here (host not on this sandbox's allowlist)"
+    },
+    {
+      "name": "Superhuman AI",
+      "role": "practical_tools",
+      "type": "email",
+      "email": {
+        "provider": "gmail",
+        "sender": "TBD",
+        "label": "TBD"
+      },
+      "_status": "no public feed found; needs email access filtered by sender"
+    },
+    {
+      "name": "Ben's Bites",
+      "role": "extra",
+      "type": "rss",
+      "rss_url": "https://www.bensbites.com/feed",
+      "_status": "Substack feed, 1-2 issues/week"
+    }
+  ],
+  "design": {
+    "fonts": [
+      "Rubik (titles)",
+      "Assistant (body)"
+    ],
+    "palette": "plum + paper, accent per story: rose/lilac/peach/mint",
+    "motifs": [
+      "calendar",
+      "voice",
+      "chat",
+      "document",
+      "image",
+      "code",
+      "chart",
+      "shield",
+      "sparkle"
+    ]
+  }
+}
