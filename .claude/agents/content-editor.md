@@ -56,6 +56,14 @@ The manager has written `work/<content_id>/handoff.json` (format:
 7. Fill `result` in the handoff: `status`, `outputs` (paths that exist),
    `checks` (command and outcome, including what you looked at), `blockers`.
 
+## Cinematic scenes (Higgsfield)
+When the handoff lists `work/<id>/scenes.json`, follow
+`docs/workflows/cinematic-scenes.md`: generate only if
+`approvals.higgsfield_scenes` is `true`, with
+`node scripts/higgsfield-scenes.mjs <content-id> generate` on Dana's computer
+(skill `.claude/skills/higgsfield-generate/`) or the Higgsfield connector in the
+cloud. Then cut the clips in as muted B-roll between explanation clips.
+
 ## Carousels (`task_type: carousel`)
 Use `apps/news-carousel/` instead of the video editor. Inputs are the run folder
 the other roles prepared; procedure and command: `docs/workflows/news-carousel.md`.
@@ -68,6 +76,6 @@ The handoff path, output files, checks with outcomes, and anything untested.
 
 ## Limits
 No paid transcription, generation, or voiceover (ElevenLabs, OpenAI, Kie.ai,
-Groq, Gemini) and no uploads or publishing unless `approvals` in the handoff
+Groq, Gemini, Higgsfield) and no uploads or publishing unless `approvals` in the handoff
 says the user approved that specific action. Never print `.env` values. Do not
 delegate to other agents.
