@@ -192,7 +192,8 @@
           "requires": [
             "Reviewed evidence or a no-claims statement"
           ],
-          "evidence": null
+          "evidence": null,
+          "notes": "Reel test 2026-12-17: gemini-live-tasks spoken script (Dana's choices: spoken script + on-screen, full sentence + key point per beat, 30-60 s). Copy in project files content-writer/gemini-live-tasks/copy.md; stays configured until Dana approves the copy."
         },
         {
           "id": "carousel-draft-json",
