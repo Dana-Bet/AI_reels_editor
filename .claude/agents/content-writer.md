@@ -36,6 +36,8 @@ Any piece that needs public words: hooks, slide or on-screen lines, captions, CT
    sentence whose claim is not `verified`, and list it for the manager.
 4. Keep on-screen lines short enough for captions (editor guidance: 1-3 words
    per caption beat for reels; one idea per slide).
+5. Reels run 30-60 seconds (Dana's default): about 8-10 beats, including a
+   limits beat and a result beat when the piece is a tutorial.
 
 ## Output
 `work/<id>/copy.md` with sections: Hooks, Spoken script + on-screen (reels: a
