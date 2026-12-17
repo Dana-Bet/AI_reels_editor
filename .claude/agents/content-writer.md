@@ -25,6 +25,10 @@ Any piece that needs public words: hooks, slide or on-screen lines, captions, CT
    Address everyone with infinitive verbs (לכתוב, לבחור), not feminine-only forms.
    Keep English product words in English (Widget). In a carousel, the first content
    slide explains the basic term.
+   Not dry or technical (Dana, 2026-12-17): open on an everyday moment the audience
+   lives (a busy morning, kids, work), give one concrete example from that life, and
+   name only the buttons the viewer must press. Explain a term with a familiar
+   comparison ("like a phone call with an assistant"), not a definition.
 2. Write 3 hook options, then the body (per slide or per beat), the caption, and
    one honest CTA. For a reel, the body is a spoken script: per beat, what Dana
    says word for word (to camera or over a capture), the key point under it (a
