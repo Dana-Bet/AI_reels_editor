@@ -7,6 +7,7 @@ Check `config/agents.json` before relying on a capability.
 | --- | --- | --- |
 | News carousel from a configured newsletter | `news-journalist` -> `content-writer` -> `creative-director` -> `content-editor` (carousel) | Sources: `config/news-sources.json`. Procedure: `docs/workflows/news-carousel.md`. Unverified stories stay `needs_review`. |
 | News reel or video from a newsletter issue | `news-journalist` -> `content-writer` -> `creative-director` -> (`sound-curator`) -> `content-editor` | Journalist must mark each claim's status before writing starts. |
+| "What new AI thing should we teach?" (weekly, Sundays 09:00 Israel time) | `technical-guide` in scout mode | 5 ranked topics in `work/tool-leads/<date>.md`, including open source; Dana picks the topic and the format. |
 | Tool tutorial (reel or carousel) | `technical-guide` -> `content-writer` -> `creative-director` -> (`sound-curator` for reels) -> `content-editor` | Steps the guide could not reproduce are labeled as such. Needs Dana's real screenshots and a result slide. |
 | Edit the user's own talking-head footage | `content-editor` (optionally `content-writer` for hook and caption text) | Editor skills handle cuts, captions, motion, and SFX. |
 | Re-cut or revise an existing output | owner of the issue -> `content-editor` | Increment `revision` in the handoff. |

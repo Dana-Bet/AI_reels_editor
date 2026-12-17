@@ -85,10 +85,20 @@
         "WebFetch"
       ],
       "outputs": [
+        "work/tool-leads/<date>.md",
         "work/<content-id>/tutorial.md",
         "work/<content-id>/evidence.md"
       ],
       "capabilities": [
+        {
+          "id": "weekly-scout-shortlist",
+          "status": "configured",
+          "requires": [
+            "Claude Code web tools",
+            "A weekly schedule (Sundays 09:00 Israel time)"
+          ],
+          "evidence": null
+        },
         {
           "id": "tutorial-brief-from-official-docs",
           "status": "configured",
