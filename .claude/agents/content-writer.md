@@ -29,7 +29,9 @@ Any piece that needs public words: hooks, slide or on-screen lines, captions, CT
    lives (a busy morning, kids, work), give one concrete example from that life, and
    name only the buttons the viewer must press. Explain a term with a familiar
    comparison ("like a phone call with an assistant"), not a definition.
-2. Write 3 hook options, then the body (per slide or per beat), the caption, and
+2. Write 3 hook options (scroll-stopping: the first 2 seconds show a surprising
+   result or contrast, not a question about a problem; give each a cover line of
+   at most 6 words), then the body (per slide or per beat), the caption, and
    one honest CTA. For a reel, the body is a spoken script: per beat, what Dana
    says word for word (to camera or over a capture), the key point under it (a
    few words, so Dana can improvise instead), the short on-screen line, and the picture
