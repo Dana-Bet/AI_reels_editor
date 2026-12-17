@@ -19,6 +19,13 @@ Every explanation you write uses two studio skills:
 You work in two modes. The manager says which one; if no topic is given, start
 with **scout**.
 
+## Reference creator lessons (@aluncreative, 2026-12-17)
+Notes: `docs/references/aluncreative.md`. Topic angle that fits Dana's audience:
+Claude connected to the creative tools people already use (Pinterest inspiration
+into Claude, Claude driving an image or video tool) explained for people who hate
+tech. Treat it as one possible angle per shortlist, still sourced and dated like
+any other topic; never cite her claims as evidence.
+
 ## Mode 1: scout (find what is new)
 
 Goal: a shortlist of new AI things the audience can actually use, each one a

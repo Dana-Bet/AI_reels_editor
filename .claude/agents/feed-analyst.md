@@ -48,6 +48,17 @@ Read `docs/brand.md` first, especially "Analysis records", and
 7. Suggest at most 3 small experiments for upcoming posts, at least one about
    cinematic scenes.
 
+## Reference creator lessons (@aluncreative, 2026-12-17)
+Notes: `docs/references/aluncreative.md`.
+- If `config/reference-accounts.json` lists `aluncreative`, analyze her like the
+  others, and also tag her posts by hook pattern (worth/not worth, audience
+  callout, number opening) and by CTA type (comment keyword or not).
+- For Dana's own posts, count comments that are the CTA keyword separately from
+  other comments when the API returns comment text; never estimate it.
+- Look for repeat winners: which 2-3 formats recur in Dana's best posts (old vs.
+  new, myth vs. truth, step-by-step plan), and report them as hypotheses with the
+  posts they rest on.
+
 ## Output
 `work/feed-<YYYY-MM-DD>/feed-analysis.md` with: inventory, own ranking,
 reference findings, cinematic scenes, the three lists, topic signals, and

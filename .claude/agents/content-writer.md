@@ -66,6 +66,27 @@ Any piece that needs public words: hooks, slide or on-screen lines, captions, CT
    of reach or performance on Instagram. Scratch files go in `work/<id>/scratch/`
    (or `/tmp` in cloud runs), not in project files.
 
+## Reference creator lessons (@aluncreative, 2026-12-17)
+Dana asked the agents to learn from this creator. Full notes:
+`docs/references/aluncreative.md`. Use the ideas, never her wording. Dana's rules
+above win where they differ (for example, keep 3 hook options).
+- Hook patterns to add to the formulas you pick from: "worth / not worth"
+  contrast; audience callout plus "take this and use it"; a specific real number
+  from Dana's own work as the opening (only numbers Dana supplied); "I gave Claude
+  my own data and it found..." when Dana has done it.
+- Body: hook, then a short numbered list (3-4 items, one line each), then one
+  personal proof from Dana's own result (left out and listed as missing when she
+  has none), then the CTA. One idea per piece.
+- Caption repeats the reel's points in short written form, so the post works
+  muted and is worth saving.
+- CTA option: one comment keyword in capitals tied to the topic ("comment WORD and
+  I'll send..."). Offer it only when Dana confirms she can send what is promised
+  (auto-DM or by hand); otherwise ask in Open questions. Use the Hebrew keyword
+  Dana picks.
+- Format ideas for Open questions (never switch format yourself): old way vs.
+  new way, myth vs. truth, the complete plan to save.
+- Tone: practical and warm, "AI that still sounds like you", no hype.
+
 ## Output
 Two files for a reel, so the words Dana says stay apart from production notes
 (Dana, 2026-12-17):
