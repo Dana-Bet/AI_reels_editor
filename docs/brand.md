@@ -52,22 +52,40 @@ locked `captions.md` or `captions.css`, follow it and do not overwrite it.
 - Accent is restrained: at most one accent element per frame or slide.
 - Captions never cover the mouth and stay inside platform safe areas (editor rule).
 
-### Carousel style (existing explicit setting)
+### Carousel and reel look: light and soft (Dana, 2026-12-17)
 
-The news carousels already have an approved look, implemented in
-`apps/news-carousel/src/render.js`; it takes precedence over the defaults above
-for carousels:
+Dana replaced the earlier dark carousel look (darkened collage cover, blurred dark
+photo, coral highlight) with a light, soft one. It applies to carousels **and** to
+on-screen text in reels. `apps/news-carousel/src/render.js` still draws the old dark
+look until it is updated; until then the creative director specifies the light
+template below and the renderer change is an open task.
 
-- 1080x1350 slides with a slide counter.
-- Cover: darkened 2x2 collage (Dana's photo, computer on a desk, street with
-  people, planner) or one darkened photo; white Hebrew headline with one word in
-  italic serif (Bellefair) and a handwritten subline (Amatic SC). Fonts are bundled
-  through `@fontsource` packages (Heebo, Frank Ruhl Libre, Bellefair, Amatic SC,
-  Assistant, Rubik), so rendering does not depend on system fonts.
-- Inner slides: one blurred, darkened desk photo as background, headline with a
-  coral highlight on the `[[marked]]` phrase, a white card in the center.
-- Style reference: @lazyscaler (style only, never content).
-- Photos: Dana's own, or free Unsplash images with credits in `photos/CREDITS.md`.
+**Photo direction** (from Dana's Pinterest references; references only, never
+republish them): soft, light, neutral and cozy. Whites, creams and greys; bedding,
+knitwear, coffee, notebooks and planners, laptops, headphones; top-down flat-lays
+and hands in frame; feminine, aesthetic computer desk setups. Photos stay light:
+never darken or heavily blur them. Sources: Dana's own photos, or free-licensed
+stock (Unsplash, Pexels) recorded in `photos/CREDITS.md`, or Higgsfield stills after
+Dana approves the credits.
+
+**Carousel template** (1080x1350, 6 to 8 slides):
+
+| Slide | Layout |
+| --- | --- |
+| Cover | Full-bleed light photo. Cream card (`surface` at 94%, 1 px `#E8DED2` edge, radius 32 px) in the lower or upper third, clear of the photo's subject. Headline Heebo 800, 96 to 112 px, `text`; one word in Bellefair italic in `accent-strong`. Optional handwritten subline (Amatic SC) in `text-muted`. |
+| "What is it?" (slide 2) | Explains the basic term. `background` cream, small photo strip at the top (about 35%), card with headline and 2 to 3 short lines. |
+| Steps | Real screenshot (Dana's) on a white card with soft shadow, number dot in `accent` with `text` digits, one step line under it. One step per slide. |
+| Result | Dana's real result screenshot, headline "התוצאה". |
+| Limits | Plain cream slide, two short lines (what to check, availability). |
+| Closing / CTA | Light photo again, small card: save, try one step, comment. |
+
+- Slide counter: small `text-muted` pill, top left, LTR digits.
+- At most one accent element per slide; the `[[marked]]` phrase gets an
+  `accent` underline (not a filled highlight) and `accent-strong` text.
+- Fonts already bundled through `@fontsource`: Heebo, Bellefair, Amatic SC (OFL).
+- Reels: every on-screen line and caption sits in the same cream card with dark
+  text; no dark caption boxes. Speaker-safe areas and contrast checks still apply.
+- Style reference for structure only: @lazyscaler (never content).
 
 ## Sound (Dana's preferences, 2026-12-17)
 

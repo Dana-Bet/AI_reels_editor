@@ -229,7 +229,8 @@
           "requires": [
             "apps/content-editor/style-library/registry.json"
           ],
-          "evidence": null
+          "evidence": null,
+          "notes": "Test plan written 2026-12-17 for gemini-live-tasks (cloud project files creative-director/gemini-live-tasks/visual-plan.md). Stays configured until Dana approves it and the editor builds from it."
         },
         {
           "id": "website-screenshots",
@@ -254,6 +255,15 @@
             "docs/workflows/cinematic-scenes.md"
           ],
           "evidence": null
+        },
+        {
+          "id": "light-carousel-template",
+          "status": "planned",
+          "requires": [
+            "apps/news-carousel/src/render.js updated to the light template in docs/brand.md"
+          ],
+          "evidence": null,
+          "notes": "Template defined 2026-12-17; the renderer still draws the old dark look."
         }
       ]
     },
