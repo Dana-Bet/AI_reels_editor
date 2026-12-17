@@ -1,7 +1,20 @@
 {
   "$comment": "Dana's fixed reference accounts (2026-12-17). Only public post data via the Instagram API Business Discovery; no private metrics. Must be public professional accounts.",
   "accounts": [
-    { "handle": "itsemilyhiggins", "platform": "instagram", "why": "Cinematic scenes cut between talking-head explanations" },
-    { "handle": "katrina_pahomova", "platform": "instagram", "why": "Cinematic scenes cut between talking-head explanations" }
+    {
+      "handle": "itsemilyhiggins",
+      "platform": "instagram",
+      "why": "Cinematic scenes cut between talking-head explanations"
+    },
+    {
+      "handle": "katrina_pahomova",
+      "platform": "instagram",
+      "why": "Cinematic scenes cut between talking-head explanations"
+    },
+    {
+      "handle": "aluncreative",
+      "platform": "instagram",
+      "why": "Hooks, list structure, comment-keyword CTA, serif-accent and collage reel text on a cozy talking-head set; notes in docs/references/aluncreative.md"
+    }
   ]
 }

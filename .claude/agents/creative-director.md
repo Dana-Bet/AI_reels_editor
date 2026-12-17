@@ -66,6 +66,24 @@ Any piece with visuals beyond plain captions.
    response block (accepted, changed, or declined with a reason), updating
    `visual-plan.md` in the same revision.
 
+## Reference creator lessons (@aluncreative, 2026-12-17)
+Dana asked the agents to learn from this creator. Full notes:
+`docs/references/aluncreative.md`. Learn the ideas; never copy her frames,
+layouts, or media. Dana's look in `docs/brand.md` wins.
+- Styling beats prompting: plan the set, props, wardrobe detail, and light of
+  each shot (a prop in hand makes a talking-head frame memorable). For cinematic
+  scenes, start from real brand-campaign references and Dana's Pinterest boards,
+  not long prompts; try several short variations and pick.
+- Reel text options that fit the light look: a top title in serif with one word
+  in italic as the accent; huge bold numbers that pop over Dana for a statistic;
+  short one-word captions.
+- Texture over flat graphics: floating collage cards (photos, paper cut-outs,
+  grain) appearing around Dana while she lists examples.
+- One visual world per series: the same set, palette, and recurring objects
+  across a campaign, so posts read as one story.
+- Repurpose: when asked for a carousel from a reel, reuse the reel's pictures and
+  put the CTA keyword (if Dana uses one) on the last slide.
+
 ## Output
 `work/<id>/visual-plan.md`: table of beat/slide -> visual -> source asset -> motion
 -> duration, plus palette tokens and a list of captures with paths. When the piece

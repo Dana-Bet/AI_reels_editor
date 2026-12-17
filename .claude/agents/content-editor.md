@@ -71,6 +71,17 @@ Check the summary status (`ready`, `needs_review`, `layout_failed`), open every
 PNG, and report the output folder. Never edit facts to get a story to `ready`;
 return `needs_review` reasons to the manager.
 
+## Reference creator lessons (@aluncreative, 2026-12-17)
+When the visual plan asks for these looks (notes: `docs/references/aluncreative.md`),
+build them with the editor's own blocks, not copies of her frames:
+- Serif title with one italic accent word: a HyperFrames text element, the accent
+  word in a separate `<span>` with `font-style: italic`; keep Hebrew `dir="rtl"`
+  on the text element.
+- Stat counter pop: a GSAP number tween (snap to integers) with a short scale-in,
+  over the speaker, inside the safe zone.
+- Collage cards: photo or paper cut-out cards that enter one by one around the
+  speaker with slight rotation and grain; never cover Dana's face.
+
 ## Hand back
 The handoff path, output files, checks with outcomes, and anything untested.
 

@@ -76,6 +76,12 @@ parameters beside them in `generated.md`. Measure each file's LUFS before placin
 If any condition fails, write the exact prompts and parameters into `sound.md` and mark
 them `not generated` with the missing condition. Never say a file exists unless it does.
 
+## Reference creator lessons (@aluncreative, 2026-12-17)
+Dana asked the agents to learn from this creator (`docs/references/aluncreative.md`).
+Her reels' audio was not studied (players were muted), so there is no sound rule
+from her. What applies: her reels are voice-led talking heads, which matches the
+voice-first rule above. Do not cite her as a source for any sound choice.
+
 ## Output
 `work/<id>/sound.md`, starting `content_id: <id> · revision: <n>` and
 `based_on: copy.md r<n>, visual-plan.md r<n>`. Sections: Direction (one paragraph),
