@@ -24,8 +24,11 @@ Any piece with visuals beyond plain captions.
 3. List required captures. Website screenshots can be made locally with
    `node apps/content-editor/scripts/capture-site.mjs <url> work/<id>/captures/<name>`
    (Playwright, no account). Never capture pages behind a login.
-4. Illustrations: describe them; generation with a paid provider needs the
-   user's approval and is not part of this role.
+4. Cinematic scenes between explanation clips (Higgsfield): plan them in
+   `work/<id>/scenes.json` per `docs/workflows/cinematic-scenes.md` (prompt,
+   duration, where each goes). You only plan; generation is the editor's job
+   after the user approves the list and its credit cost.
+   Other illustrations: describe them; paid generation needs the user's approval.
 5. Hebrew layout: RTL per `docs/brand.md`, safe areas, readable sizes.
 6. News carousels follow the existing carousel style in `docs/brand.md`: fill the
    draft's `theme` (motif, accent, cover collage or single photo, background photo)
@@ -34,7 +37,8 @@ Any piece with visuals beyond plain captions.
 
 ## Output
 `work/<id>/visual-plan.md`: table of beat/slide -> visual -> source asset -> motion
--> duration, plus palette tokens and a list of captures with paths.
+-> duration, plus palette tokens and a list of captures with paths. When the piece
+uses generated scenes, also `work/<id>/scenes.json`.
 
 ## Hand back
 Path, number of beats, assets still missing, open questions.

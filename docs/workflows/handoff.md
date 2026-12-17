@@ -19,7 +19,7 @@ plus its skills) and does not replace it. Example:
 | `input_assets` | Existing files with paths relative to the repository root (footage, screenshots, logos). |
 | `output_destination` | Where renders go; default `apps/content-editor/video-projects/<content_id>/renders/`. |
 | `editor_operation` | What the editor must do, named after its real commands or skills, e.g. `new-video + hyperframes render`, `short-form-edit`, `cut-silences`. |
-| `approvals` | What the user has approved (paid services, uploads). Default: nothing. |
+| `approvals` | What the user has approved (paid services, uploads), e.g. `"higgsfield_scenes": true` after Dana approved the scene list and its credits (`docs/workflows/cinematic-scenes.md`). Default: nothing. |
 | `result` | Filled by the editor: `status`, `outputs`, `checks`, `blockers`. |
 
 `result.status` is one of `pending`, `in-progress`, `delivered`, `blocked`,
