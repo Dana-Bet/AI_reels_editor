@@ -69,6 +69,14 @@ for carousels:
 - Style reference: @lazyscaler (style only, never content).
 - Photos: Dana's own, or free Unsplash images with credits in `photos/CREDITS.md`.
 
+## Sound (Dana's preferences, 2026-12-17)
+
+- Speech is always intelligible; sound supports the message and never competes with it.
+- Prefer subtle everyday sounds (typing, page turns, zippers, doors closing) over
+  whooshes, risers, and impacts. One effect per moment, each with a purpose.
+- Static carousels: music is an optional recommendation. Reels get a timed sound plan
+  only when explicitly requested. Audio files are generated only when the task asks.
+
 ## Factual standards
 
 Do not invent, estimate, or imply:
