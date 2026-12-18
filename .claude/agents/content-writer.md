@@ -29,6 +29,14 @@ Any piece that needs public words: hooks, slide or on-screen lines, captions, CT
    lives (a busy morning, kids, work), give one concrete example from that life, and
    name only the buttons the viewer must press. Explain a term with a familiar
    comparison ("like a phone call with an assistant"), not a definition.
+   Content approach Dana pointed to (reference post, 2026-12-17): the hook names the
+   reader's own gain ("you" and what they get), the body is a numbered, saveable list,
+   and the piece leaves the reader with something to copy or reuse. Prefer one of
+   three proven frames and say which one you used: old vs new (what people did
+   until now, what to do today), myth vs fact (what the audience believes, what is
+   true), or the ready plan (all steps in order, worth saving). Offer a keyword-comment
+   CTA ("לכתוב X בתגובות") only as an option for Dana, since she must send the
+   promised item herself.
 2. Write 3 hook options (scroll-stopping: the first 2 seconds show a surprising
    result or contrast, not a question about a problem; give each a cover line of
    at most 6 words), then the body (per slide or per beat), the caption, and
