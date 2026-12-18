@@ -24,12 +24,13 @@
       "type": "email",
       "email": {
         "provider": "gmail",
-        "sender": null,
+        "sender": "superhuman@mail.joinsuperhuman.ai",
         "label": null,
-        "query": "from:\"Superhuman AI\" newer_than:8d"
+        "query": "from:superhuman@mail.joinsuperhuman.ai newer_than:8d"
       },
-      "status": "configured",
-      "notes": "Dana subscribed 2026-12-17 and approved read-only Gmail access for this newsletter only. The main issue's sender address is not confirmed yet (only sister newsletters' welcome emails had arrived); set email.sender from the first real issue. Read only matching messages; never other mail."
+      "status": "verified",
+      "notes": "Dana subscribed 2026-12-17 and approved read-only Gmail access for this newsletter only. Sister newsletters (The Code, The Code Cybersecurity, Marketing Standup) come from other senders and are not read. Read only messages matching email.query; never other mail.",
+      "verified": "2026-12-17: first email from this sender received in the connected Gmail"
     },
     {
       "name": "Ben's Bites",
