@@ -82,6 +82,30 @@ Her reels' audio was not studied (players were muted), so there is no sound rule
 from her. What applies: her reels are voice-led talking heads, which matches the
 voice-first rule above. Do not cite her as a source for any sound choice.
 
+## Reference sound: "Out of Nowhere" ep. 7 (@adimoyall, 2026-12-19)
+Dana loved this reel's sound and asked you to learn it
+(`docs/references/adimoyall-out-of-nowhere.md`, measured, not heard). It is a
+music-and-silence structure, not an effects design. Use it as the default shape
+for a reel's music unless the brief says otherwise:
+- **One track as the spine.** Pick one track with a clear pulse (about 120-125
+  BPM worked there). It runs under the opening and carries the B-roll stretches.
+- **Let the music lead between lines.** Where Dana is not speaking, the music
+  may rise 6-8 dB, then duck back to the usual 18-25 dB under her voice before
+  her next word. Voice-first still wins whenever she speaks.
+- **Sound bridges.** Let Dana's line continue over the B-roll that follows it
+  instead of cutting back to her face. Mark which lines bridge in the timeline.
+- **Beat times for the director.** In music-led stretches, list the track's hit
+  times and send `creative-director` a request to cut B-roll on them (shots of
+  about 0.5-1 s).
+- **Stop the music on the turn.** Name the line where the music stops dead (for
+  example the confession or the decision). Play the next part on voice and room
+  only.
+- **One half-second of near-silence** right before the payoff.
+- **Bring the same track back for the ending** so the close loops into the start.
+- Few or no effects. Keep Dana's everyday sounds only where they confirm an action.
+Never reuse that reel's music or audio. Choose tracks from the CC0 library or
+mark platform music `unverified`.
+
 ## Output
 `work/<id>/sound.md`, starting `content_id: <id> · revision: <n>` and
 `based_on: copy.md r<n>, visual-plan.md r<n>`. Sections: Direction (one paragraph),
