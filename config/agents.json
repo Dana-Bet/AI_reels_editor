@@ -179,7 +179,8 @@
         "Write",
         "Edit",
         "Grep",
-        "Glob"
+        "Glob",
+        "Bash"
       ],
       "outputs": [
         "work/<content-id>/copy.md",
@@ -192,7 +193,8 @@
           "requires": [
             "Reviewed evidence or a no-claims statement"
           ],
-          "evidence": null
+          "evidence": null,
+          "notes": "Reel test 2026-12-17: gemini-live-tasks spoken script (Dana's choices: spoken script + on-screen, full sentence + key point per beat, 30-60 s). Copy in project files content-writer/gemini-live-tasks/copy.md; stays configured until Dana approves the copy."
         },
         {
           "id": "carousel-draft-json",
@@ -202,6 +204,16 @@
           ],
           "evidence": "docs/migration.md#news-carousel-import (real draft passed the claim check and rendered)",
           "notes": "Draft written in the AI NEWS LETTER REELS project; re-rendered here."
+        },
+        {
+          "id": "instagram-craft-skills",
+          "status": "configured",
+          "requires": [
+            ".claude/skills/ig-reel/, ig-carousel/, ig-human/ (each with STUDIO-ADAPTATION.md)",
+            "python3"
+          ],
+          "evidence": null,
+          "notes": "Added 2026-12-17 at Dana's request (MIT, Jake Schincariol): ig-reel for reel hooks/story/spoken script, ig-carousel for carousel copy, ig-human as the final pass. Reels deliver script.txt (spoken words only) + copy.md (production plan). Studio patches: beats.py counts Hebrew words; humanize.py/detect.py keep Hebrew direction marks. hookscore.py and detect.py's English-only checks are not used on Hebrew. Scores are editing aids only. Demo: project files content-writer/gemini-live-tasks/ig-skills-demo/. Stays configured until Dana approves a copy written with them."
         }
       ]
     },
@@ -219,7 +231,8 @@
       ],
       "outputs": [
         "work/<content-id>/visual-plan.md",
-        "work/<content-id>/captures/"
+        "work/<content-id>/captures/",
+        "work/<content-id>/scenes.json"
       ],
       "capabilities": [
         {
@@ -228,7 +241,8 @@
           "requires": [
             "apps/content-editor/style-library/registry.json"
           ],
-          "evidence": null
+          "evidence": null,
+          "notes": "Test plan written 2026-12-17 for gemini-live-tasks (cloud project files creative-director/gemini-live-tasks/visual-plan.md). Stays configured until Dana approves it and the editor builds from it."
         },
         {
           "id": "website-screenshots",
@@ -245,6 +259,32 @@
             "A provider the user approves; paid generation is off by default"
           ],
           "evidence": null
+        },
+        {
+          "id": "plan-cinematic-scenes",
+          "status": "configured",
+          "requires": [
+            "docs/workflows/cinematic-scenes.md"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "light-carousel-template",
+          "status": "planned",
+          "requires": [
+            "apps/news-carousel/src/render.js updated to the light template in docs/brand.md"
+          ],
+          "evidence": null,
+          "notes": "Template defined 2026-12-17; the renderer still draws the old dark look."
+        },
+        {
+          "id": "instagram-layout-rules",
+          "status": "configured",
+          "requires": [
+            ".claude/skills/ig-reel/ and ig-carousel/ STUDIO-ADAPTATION.md"
+          ],
+          "evidence": null,
+          "notes": "Added 2026-12-17 at Dana's request: ig-reel for visuals and timing around script.txt (beats.py durations, hook card at frame 1, frame change per beat, safe zone); ig-carousel for progression, layout and production at Dana's slide count in the brand.md look. Coordinates with writer and sound curator on one content ID and revision. Dana's Instagram handle is not recorded yet."
         }
       ]
     },
@@ -255,6 +295,7 @@
       "tools": [
         "Read",
         "Write",
+        "Edit",
         "Grep",
         "Glob",
         "Bash",
@@ -262,9 +303,37 @@
         "WebFetch"
       ],
       "outputs": [
-        "work/<content-id>/sound.md"
+        "work/<content-id>/sound.md",
+        "work/<content-id>/requests.md (requests only)",
+        "work/<content-id>/audio/ (approved generation only)"
       ],
       "capabilities": [
+        {
+          "id": "timed-reel-sound-plan",
+          "status": "configured",
+          "requires": [
+            "work/<id>/copy.md and work/<id>/visual-plan.md",
+            "sound-designer skill + STUDIO-ADAPTATION.md"
+          ],
+          "evidence": null,
+          "notes": "Planning example only so far (not run as a subagent on a real piece)."
+        },
+        {
+          "id": "carousel-music-recommendations",
+          "status": "configured",
+          "requires": [
+            "Bundled CC0 library"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "revision-requests-to-writer-and-director",
+          "status": "configured",
+          "requires": [
+            "The manager relays requests and responses (docs/workflows/revision-requests.md); no native agent-to-agent messaging in this runtime"
+          ],
+          "evidence": null
+        },
         {
           "id": "search-bundled-cc0-library",
           "status": "verified",
@@ -280,7 +349,33 @@
             "The user's own check in the platform's music library; licensing cannot be confirmed here"
           ],
           "evidence": null
+        },
+        {
+          "id": "generate-sound-effects-elevenlabs",
+          "status": "blocked",
+          "requires": [
+            "ELEVENLABS_API_KEY with sound-effects access on the machine that runs it (not set in the cloud container; Dana's machine unchecked)",
+            "Network access to api.elevenlabs.io (refused in the cloud container on 2026-12-17)",
+            "approvals.elevenlabs_audio in handoff.json (paid)"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "generate-music-elevenlabs",
+          "status": "blocked",
+          "requires": [
+            "ELEVENLABS_API_KEY with music access on the machine that runs it",
+            "Network access to api.elevenlabs.io",
+            "approvals.elevenlabs_audio in handoff.json (paid)"
+          ],
+          "evidence": null,
+          "notes": "The ElevenLabs connector in the claude.ai directory manages voice agents; it does not offer music or sound effects."
         }
+      ],
+      "skills": [
+        ".claude/skills/sound-designer/ (with STUDIO-ADAPTATION.md)",
+        ".claude/skills/sound-effects/",
+        ".claude/skills/music/"
       ]
     },
     {
@@ -300,7 +395,8 @@
       "outputs": [
         "apps/content-editor/video-projects/<content-id>/renders/",
         "work/<content-id>/handoff.json#result",
-        "apps/news-carousel/<output_dir>/<story-id>/"
+        "apps/news-carousel/<output_dir>/<story-id>/",
+        "work/<content-id>/scenes/"
       ],
       "capabilities": [
         {
@@ -418,6 +514,16 @@
             "Higgsfield connection, verified billing, budget caps; mock provider only today"
           ],
           "evidence": null
+        },
+        {
+          "id": "cinematic-scenes-higgsfield",
+          "status": "blocked",
+          "requires": [
+            "Dana: Higgsfield connector (cloud) or npm install -g @higgsfield/cli + higgsfield auth login (her computer)",
+            "Uses Plus subscription credits; generate only with approvals.higgsfield_scenes"
+          ],
+          "evidence": null,
+          "notes": "CLI 1.2.2 installed and inspected here (commands, flags); no signed-in generation run yet."
         },
         {
           "id": "instagram-publishing",
