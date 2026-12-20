@@ -221,8 +221,10 @@ export async function renderSlides(draft, ctx, outDir) {
     await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
     await page.goto('file://' + path.resolve(htmlPath), { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
-    const issues = await page.evaluate(() => {
+    const issues = await page.evaluate(async () => {
       const out = [];
+      // Load explicitly: a face no slide uses yet is not loaded, and check() would report it missing.
+      await Promise.all(['Heebo', 'Gveret Levin'].map(f => document.fonts.load(`400 40px "${f}"`, 'אב')));
       const fontsOk = ['Heebo', 'Gveret Levin'].every(f => document.fonts.check(`400 40px "${f}"`, 'אב'));
       if (!fontsOk) out.push({ slide: 0, issue: 'hebrew_font_not_loaded' });
       document.querySelectorAll('.slide').forEach((s, i) => {
