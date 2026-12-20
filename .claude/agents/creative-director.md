@@ -33,7 +33,9 @@ Any piece with visuals beyond plain captions.
 6. Carousels and reel text follow the light, soft look and the carousel template in
    `docs/brand.md` (Dana retired the dark look on 2026-12-17). Pick photos that
    match her photo direction there; never darken them. For news carousels also
-   fill the draft's `theme` and each step slide's `shots`. Use Dana's own photos and
+   fill the draft's `theme` (`cover_photo`, `closing_photo`), each `photo`, each step
+   slide's `shot`, and the handwritten `note`/`notes` (2-4 words, an aside a person
+   would scribble, never a repeat of the body). Field list: `docs/workflows/news-carousel.md`. Use Dana's own photos and
    real screenshots, or free-licensed stock recorded in `photos/CREDITS.md`.
 7. Reels (Dana's choices): split layout in tutorial steps (capture on top, Dana
    below; she films the whole script to camera), Dana never off screen for more

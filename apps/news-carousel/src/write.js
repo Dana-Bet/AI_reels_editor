@@ -8,7 +8,8 @@ export function fixtureWriter(dir) {
     write(story) {
       const f = path.join(dir, `${story.id}.json`);
       if (!fs.existsSync(f)) throw new Error(`no demo draft for ${story.id}`);
-      return JSON.parse(fs.readFileSync(f, 'utf8'));
+      // Photo and screenshot paths in a draft are relative to the drafts folder.
+      return { ...JSON.parse(fs.readFileSync(f, 'utf8')), _baseDir: dir };
     },
   };
 }

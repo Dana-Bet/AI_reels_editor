@@ -17,6 +17,10 @@ Any piece that needs public words: hooks, slide or on-screen lines, captions, CT
 - Length limits and the form of address (feminine or inclusive) for this piece.
 
 ## Work
+Before writing, read `docs/voice/no-ai-tells.md` (phrases and patterns that make
+text read as machine-written) and, once Dana has supplied her captions, her voice profile (dana-voice.md in the same folder).
+Run the checklist at the end of that file on every draft before handing it back.
+
 0. Use `.claude/skills/feynman/SKILL.md` (take the "Plain explanation" block from
    `tutorial.md` when there is one) and `.claude/skills/writing-clearly-and-concisely/SKILL.md`
    (composition rules 8-18, applied to Hebrew: active voice, concrete words,
@@ -37,9 +41,10 @@ Any piece that needs public words: hooks, slide or on-screen lines, captions, CT
 Caption, CTA, Claims used (evidence IDs), Dropped claims.
 
 For a news carousel, also write `apps/news-carousel/runs/<run-id>/drafts/<story-id>.json`
-(slide types hook, what_changed, use_case, step, limits, closing; `[[...]]` marks the
-highlighted phrase; each factual slide lists `claims` keys from that run's
+(slide types hook, what_changed, use_case, step, limits, closing; cover and closing
+use `hand` + `serif` + `cta`; each factual slide lists `claims` keys from that run's
 `evidence.json`; unknown availability rows say "לא צוין" with `verified: false`).
+Prefer one "save this" slide (a `prompt` the reader can copy) over a generic summary.
 Format and example: `docs/workflows/news-carousel.md`. Leave `theme` and photo
 paths to the creative director.
 

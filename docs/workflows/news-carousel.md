@@ -17,12 +17,29 @@ copies, personal photos, and screenshots). `run-id` = `<date>-<newsletter-slug>`
 | --- | --- | --- |
 | `newsletter.html` | `news-journalist` | Extract of the issue: `<meta name="newsletter-name">`, `<meta name="newsletter-date">`, then one `<article data-company data-product data-announcement>` per selected story with `<h2>`, `<p>`, and the story's links. |
 | `evidence.json` | `news-journalist` | `{ "redirects": {tracking URL: canonical URL}, "pages": { canonical URL: { "kind", "publisher", "published", "facts": {key: value or null} } } }`. `kind` must be `official_announcement`, `documentation`, `release_notes`, or `primary_research` to count as primary. Unknown facts are `null`, never guessed. |
-| `drafts/<story-id>.json` | `content-writer` (+ `creative-director` for `theme`, photos, shots) | `theme` + `slides[]` + `caption`. Slide types: `hook`, `what_changed`, `use_case`, `step`, `limits`, `closing`. `[[...]]` marks the highlighted phrase. Every factual slide lists `claims` (fact keys from `evidence.json`); `limits` rows carry `verified: true/false`. See `apps/news-carousel/fixtures/demo-drafts/` for a complete example. |
+| `drafts/<story-id>.json` | `content-writer` (+ `creative-director` for `theme`, photos, shots) | `theme` + `slides[]` + `caption`. Slide fields are listed below. Every factual slide lists `claims` (fact keys from `evidence.json`); `limits` rows carry `verified: true/false`. See `apps/news-carousel/fixtures/demo-drafts/` for a complete example. |
 | `photos/` + `photos/CREDITS.md` | `creative-director`, with files Dana supplies | Dana's own photos and real screenshots, plus free-licensed stock with credits. Never invented screenshots. |
 | `config.json` | `content-editor` | Copy of `apps/news-carousel/config/config.example.json` with `"mode": "manual"` and its own `storage` paths. |
 
 `<story-id>` is `company-product-announcement` lowercased and hyphenated, as
 `src/extract.js` computes it (for example `anthropic-claude-home-screen-widgets`).
+
+## Draft fields (light template, `src/render.js`)
+
+Photo and screenshot paths are relative to the `drafts/` folder (for example
+`../photos/dana-cover.jpg`). A missing file renders as a labelled placeholder, so a
+draft can be reviewed before Dana supplies her screenshots.
+
+| Slide `type` | Fields | Looks like |
+| --- | --- | --- |
+| `hook` | `hand`, `serif`, `cta`, optional `photo`, `photo_position` (else `theme.cover_photo`, `theme.cover_position`) | Full-bleed photo, bottom fade, white handwriting line + serif line, tiny caps line with an arrow |
+| `what_changed`, `use_case` | `title`, `body` (`\n` breaks lines), optional `photo` or `photo_need`, `card_height`, `note`, `tag`, `prompt` | Off-white, handwritten headline, sans body, photo card with a handwritten note and drawn arrow; with `prompt`, a white "להעתקה" card instead of a photo |
+| `step` | `n` (or `label`), `instruction`, `shot: {file}` or `shot: {need}`, `notes` (up to 2) | "צעד N" in Karantina, caps instruction, phone frame with the real screenshot, notes with arrows on both sides |
+| `limits` | `title`, `rows[]` (`label`, `value`, `verified`, `claims`) | Ruled list; unknown rows in grey with a handwritten "עוד לא פורסם" |
+| any inner type | `steps[]` | Numbered list with Karantina numbers |
+| `closing` | `hand`, `serif`, `cta`, `source_line`, optional `photo` (else `theme.closing_photo`) | Same as the cover |
+
+Older drafts with `title` on the cover and `[[...]]` marks still render; the marks are dropped.
 
 ## Render (the `content-editor` agent)
 

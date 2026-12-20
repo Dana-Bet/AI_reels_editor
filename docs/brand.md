@@ -56,9 +56,8 @@ locked `captions.md` or `captions.css`, follow it and do not overwrite it.
 
 Dana replaced the earlier dark carousel look (darkened collage cover, blurred dark
 photo, coral highlight) with a light, soft one. It applies to carousels **and** to
-on-screen text in reels. `apps/news-carousel/src/render.js` still draws the old dark
-look until it is updated; until then the creative director specifies the light
-template below and the renderer change is an open task.
+on-screen text in reels. `apps/news-carousel/src/render.js` draws this template
+(2026-12-20); draft fields per slide type are in `docs/workflows/news-carousel.md`.
 
 **Photo direction** (from Dana's Pinterest references; references only, never
 republish them): soft, light, neutral and cozy. Whites, creams and greys; bedding,
@@ -83,8 +82,8 @@ type mix and structure only; never copy her photos, frames, or text.
 | Closing / CTA | Full-bleed photo again with the bottom fade and white handwriting + serif, tiny caps CTA line. |
 
 - Text color `#1F1A17` on off-white; white only over the dark fade.
-- Fonts (OFL, through `@fontsource`): `gveret-levin` and `karantina` still need adding to
-  `apps/news-carousel/package.json`; Bellefair and Heebo are bundled.
+- Fonts (OFL, through `@fontsource`, bundled in `apps/news-carousel`): Gveret Levin,
+  Bellefair, Heebo, Karantina.
 - Slide counter optional; no accent color boxes. The drawn arrows and handwriting are the accent.
 - Photo treatment: warm, soft grade (slightly lower saturation, lifted shadows, fine grain), never darkened
   except the cover's bottom fade.
