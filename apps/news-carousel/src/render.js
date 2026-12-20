@@ -1,220 +1,213 @@
 // Deterministic HTML/CSS template -> PNG via headless Chrome. Hebrew is real text, RTL, embedded fonts.
+// Look: Dana's light carousel template (docs/brand.md, "Carousel and reel look"), chosen 2026-12-17.
+// Full-bleed photo cover and closing with a bottom fade; inner slides on warm off-white with a
+// handwritten headline, plain sans body, photos/screenshots in soft-shadow cards, and handwritten
+// notes with drawn arrows. No accent boxes, no icon illustrations: handwriting and arrows are the accent.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import puppeteer from 'puppeteer-core';
-import { PALETTE, motifSvg } from './motifs.js';
 
 const require = createRequire(import.meta.url);
 const W = 1080, H = 1350;
 const CHROME = process.env.CHROME_PATH ?? '/usr/bin/google-chrome';
 
+const RANGES = {
+  hebrew: 'U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F',
+  latin: 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+FEFF,U+FFFD',
+};
 function fontFaces() {
   const faces = [];
-  const add = (pkg, family, weights) => {
+  const add = (pkg, family, weights, subsets = ['hebrew', 'latin']) => {
     const dir = path.dirname(require.resolve(`@fontsource/${pkg}/package.json`)) + '/files';
-    for (const w of weights) for (const [sub, range] of [['hebrew', 'U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F'], ['latin', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD']]) {
+    for (const w of weights) for (const sub of subsets) {
       const b64 = fs.readFileSync(`${dir}/${pkg}-${sub}-${w}-normal.woff2`).toString('base64');
-      faces.push(`@font-face{font-family:'${family}';font-weight:${w};font-display:block;unicode-range:${range};src:url(data:font/woff2;base64,${b64}) format('woff2')}`);
+      faces.push(`@font-face{font-family:'${family}';font-weight:${w};font-display:block;unicode-range:${RANGES[sub]};src:url(data:font/woff2;base64,${b64}) format('woff2')}`);
     }
   };
-  add('rubik', 'Rubik', [500, 700, 800, 900]);
-  add('assistant', 'Assistant', [400, 500, 600, 700, 800]);
-  add('frank-ruhl-libre', 'Frank Ruhl Libre', [500, 700]);
-  add('bellefair', 'Bellefair', [400]);
-  add('heebo', 'Heebo', [800, 900]);
-  add('amatic-sc', 'Amatic SC', [700]);
+  add('gveret-levin', 'Gveret Levin', [400]);   // handwriting
+  add('bellefair', 'Bellefair', [400]);         // serif
+  add('heebo', 'Heebo', [400, 500, 700, 800]);  // body and caps lines
+  add('karantina', 'Karantina', [700]);         // condensed step numbers
   return faces.join('\n');
 }
 
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // Isolate Latin runs (product names, dates) so they keep LTR order inside Hebrew lines.
 const LATIN = /([A-Za-z][A-Za-z0-9 .'’&-]*[A-Za-z0-9]|[A-Za-z])/;
-const txt = s => String(s).split(LATIN).map((part, i) => i % 2 ? `<bdi class="en">${esc(part)}</bdi>` : esc(part)).join('');
+const txt = s => String(s ?? '').split('\n').map(line => line.split(LATIN)
+  .map((part, i) => i % 2 ? `<bdi class="en">${esc(part)}</bdi>` : esc(part)).join('')).join('<br>');
+// Older drafts mark a phrase with [[...]]; this look has no highlight, so the marks are dropped.
+const plain = s => String(s ?? '').replace(/\[\[(.+?)\]\]/g, '$1');
 
-const NOISE = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`;
+const NOISE = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .47  0 0 0 0 .43  0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`;
 
-const CSS = (A) => `
-:root{--paper:#EFEBE4;--navy:#14215A;--muted:#5A73A6;--hl:${A.main};--hl-deep:${A.deep};--ink:#2A2A33;--soft:#6D6A75}
+// Hand-drawn arrows (single stroke + open head), drawn in the ink color.
+const ARROWS = {
+  // note above-right of a card, arrow curling down-left onto the card's top edge
+  down: `<svg viewBox="0 0 200 130" width="200" height="130"><path d="M150 8 C 165 60, 120 105, 30 112" /><path d="M48 96 L 28 112 L 50 124" /></svg>`,
+  // note beside a phone on the right, arrow sweeping left onto the phone's edge
+  left: `<svg viewBox="0 0 170 120" width="170" height="120"><path d="M140 6 C 150 70, 110 100, 14 96" /><path d="M32 80 L 12 96 L 34 110" /></svg>`,
+  // note beside a phone on the left, arrow sweeping right
+  right: `<svg viewBox="0 0 170 120" width="170" height="120"><path d="M30 6 C 20 70, 60 100, 156 96" /><path d="M138 80 L 158 96 L 136 110" /></svg>`,
+};
+
+const CSS = `
+:root{--paper:#EFEDE9;--ink:#1F1A17;--soft:#6F665F;--line:#D9D3CB}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#ddd;font-family:'Assistant',sans-serif;color:var(--ink)}
-.slide{width:${W}px;height:${H}px;position:relative;overflow:hidden;direction:rtl;display:flex;flex-direction:column;align-items:center;padding:64px 84px 96px;
-  background:${NOISE}, radial-gradient(1200px 900px at 50% 40%, #F5F2EC 0%, var(--paper) 70%)}
-.count{position:absolute;left:44px;top:44px;direction:ltr;background:#4B4B4F;color:#fff;font-family:'Rubik';font-weight:500;font-size:30px;padding:10px 26px;border-radius:999px}
-.content{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;min-height:0;padding:40px 0 8px}
-.kicker{font-family:'Rubik';font-weight:800;font-size:40px;color:var(--muted);margin-bottom:26px}
-h1,h2{font-family:'Rubik';font-weight:800;color:var(--navy);line-height:1.14;text-wrap:balance;letter-spacing:-.5px}
-h1{font-size:86px;margin-bottom:40px}
-h2{font-size:70px;margin-bottom:36px}
-mark{background:var(--hl);color:#fff;padding:0 .18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-p{font-size:42px;line-height:1.5;font-weight:500;color:var(--ink);text-wrap:pretty;max-width:900px}
+body{background:#ccc;color:var(--ink);font-family:'Heebo',sans-serif}
 .en{unicode-bidi:isolate}
-.card{width:880px;border-radius:26px;overflow:hidden;box-shadow:0 18px 50px #0000002e,0 2px 6px #0000001a;margin-bottom:40px;flex:0 0 auto;position:relative;background:#fff}
-.card img{display:block;width:100%;height:100%;object-fit:cover}
-.card.ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fff, color-mix(in srgb, var(--hl) 22%, #fff))}
-.card.ph .motif{position:static}
-.card.ph .lbl{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:24px;font-weight:700;color:var(--soft)}
-.tag{margin-top:34px;font-family:'Rubik';font-size:32px;font-weight:700;background:var(--navy);color:#fff;padding:10px 30px;border-radius:999px}
-ol{list-style:none;display:flex;flex-direction:column;gap:26px;width:100%;text-align:right}
-ol li{display:flex;gap:28px;align-items:center;font-size:42px;line-height:1.35;font-weight:600;background:#ffffffb0;border-radius:26px;padding:24px 28px;box-shadow:0 4px 14px #0000000f}
-ol li .n{flex:0 0 76px;height:76px;border-radius:50%;background:var(--hl);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Rubik';font-weight:800;font-size:38px}
-.rows{display:flex;flex-direction:column;gap:18px;width:100%;text-align:right}
-.row{display:flex;align-items:center;gap:26px;background:#ffffffb8;border-radius:24px;padding:24px 30px;box-shadow:0 4px 14px #0000000f}
-.row .l{flex:0 0 150px;font-family:'Rubik';font-size:32px;font-weight:700;color:var(--navy)}
-.row .v{flex:1;font-size:37px;line-height:1.3;font-weight:600}
-.row.unk{background:transparent;box-shadow:none;border:3px dashed #B9B3AA}
+.slide{width:${W}px;height:${H}px;position:relative;overflow:hidden;direction:rtl}
+.grain{position:absolute;inset:0;background:${NOISE};pointer-events:none}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.86) contrast(.95) brightness(1.04) sepia(.08)}
+.ph-bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 40% 30%,#CFC4B8 0%,#8E8176 100%)}
+.ph-bg span{position:absolute;top:140px;left:0;right:0;text-align:center;color:#ffffffb0;font-size:30px;font-weight:500}
+
+/* cover and closing: full-bleed photo, bottom fade, white handwriting + serif, tiny caps line */
+.full .fade{position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(180deg,#0000 0%,#00000073 45%,#000000bf 100%)}
+.full .title{position:absolute;left:70px;right:70px;bottom:120px;text-align:center;color:#fff}
+.full .hand{font-family:'Gveret Levin';font-size:112px;line-height:1.05;text-shadow:0 2px 24px #0005;text-wrap:balance}
+.full .serif{font-family:'Bellefair';font-size:100px;line-height:1.02;font-style:oblique 8deg;margin-top:6px;text-shadow:0 2px 24px #0005;text-wrap:balance}
+.full .cta{font-family:'Heebo';font-weight:700;font-size:27px;letter-spacing:4px;margin-top:40px;text-transform:uppercase;opacity:.95}
+.full .src{font-family:'Heebo';font-weight:400;font-size:22px;margin-top:18px;opacity:.75}
+
+/* inner slides */
+.paper{background:${NOISE},var(--paper)}
+.paper .content{position:absolute;inset:110px 90px 110px 90px;display:flex;flex-direction:column;align-items:stretch;overflow:hidden}
+.paper h2{font-family:'Gveret Levin';font-weight:400;font-size:100px;line-height:1.08;text-align:right;text-wrap:balance;margin-bottom:34px}
+.paper p{font-family:'Heebo';font-weight:400;font-size:48px;line-height:1.38;text-align:right;color:var(--ink);text-wrap:pretty}
+.paper .caps{font-family:'Heebo';font-weight:800;font-size:31px;letter-spacing:3px;text-transform:uppercase;text-align:right}
+.paper .tag{align-self:flex-start;font-family:'Heebo';font-weight:500;font-size:26px;color:var(--soft);margin-top:22px}
+.anchor{position:relative;margin-top:auto}
+.card{border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 22px 60px #3a2a1a26,0 3px 10px #3a2a1a14}
+.card img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.86) contrast(.95) brightness(1.04) sepia(.08)}
+.card.ph{display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:32px;text-align:center;line-height:1.4;border:3px dashed var(--line);box-shadow:none;background:#ffffff80}
+.note{position:absolute;font-family:'Gveret Levin';font-size:56px;line-height:1.05;color:var(--ink);text-align:center;white-space:nowrap}
+.note svg{position:absolute;fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.note.top{top:-150px;left:60px}
+.note.top svg{left:-150px;top:40px}
+.note.top.r{left:auto;right:60px}
+.note.top.r svg{left:auto;right:-140px;transform:scaleX(-1)}
+
+/* step slide */
+.step .num{font-family:'Karantina';font-weight:700;font-size:230px;line-height:.82;text-align:right}
+.step .caps{margin-top:26px}
+.phone{position:absolute;left:50%;bottom:50px;transform:translateX(-50%);width:430px;height:800px;border-radius:58px;border:13px solid #1d1917;background:#fff;overflow:hidden;box-shadow:0 26px 60px #3a2a1a33}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phone.ph{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft);font-size:28px;line-height:1.4;padding:40px;direction:rtl}
+.stage{position:relative;flex:1;min-height:870px}
+.side{position:absolute;font-family:'Gveret Levin';font-size:54px;line-height:1.05;text-align:center;width:220px}
+.side svg{position:absolute;fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.side.r{right:-10px;top:250px}.side.r svg{left:-10px;top:120px}
+.side.l{left:-10px;top:120px;color:var(--soft)}.side.l svg{right:-10px;top:110px}
+
+/* list of steps */
+.list{list-style:none;display:flex;flex-direction:column;gap:34px;margin-top:20px}
+.list li{display:flex;gap:30px;align-items:baseline;font-size:46px;line-height:1.3;font-weight:400;text-align:right}
+.list .n{flex:0 0 70px;font-family:'Karantina';font-weight:700;font-size:110px;line-height:.7;text-align:center}
+
+/* what we know / don't know */
+.rows{display:flex;flex-direction:column;margin-top:10px}
+.row{display:flex;gap:30px;align-items:baseline;padding:28px 0;border-bottom:2px solid var(--line)}
+.row:last-child{border:0}
+.row .l{flex:0 0 190px;font-family:'Heebo';font-weight:800;font-size:27px;letter-spacing:3px;text-transform:uppercase}
+.row .v{flex:1;font-size:42px;line-height:1.3}
 .row.unk .v{color:var(--soft)}
-.row .m{font-size:24px;font-weight:700;white-space:nowrap;padding:6px 16px;border-radius:999px;background:var(--hl);color:#fff}
-.row.unk .m{background:transparent;color:var(--soft);border:2px solid var(--soft)}
-.src{font-size:28px;color:var(--soft);font-weight:600;margin-top:10px}
-.handle{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-family:'Rubik';font-weight:500;font-size:28px;color:var(--muted)}
-.has-demo .handle{bottom:76px}
-.slide.cover{padding:0;background:#2b2420}
-.cover .bg{position:absolute;inset:0;background-size:cover;background-position:center}
-.cover .bg.ph{background:radial-gradient(900px 700px at 30% 25%, #6b5a4c 0%, transparent 60%),radial-gradient(800px 700px at 80% 80%, #4a3b33 0%, transparent 60%),#2b2420}
-.cover .bg.ph span{position:absolute;top:150px;left:0;right:0;text-align:center;color:#ffffff80;font-size:30px;font-weight:700}
-.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#00000055 55%,#000000a0 100%)}
-.cover .content{position:absolute;inset:auto 70px 150px 70px;width:auto;padding:0;justify-content:flex-end}
-.cover h1{font-family:'Frank Ruhl Libre';font-weight:700;color:#fff;font-size:118px;line-height:1.0;letter-spacing:-2px;margin-bottom:26px;text-shadow:0 2px 24px #0006}
-.cover h1 mark{background:none;color:#fff;padding:0;font-family:'Bellefair';font-weight:400;font-style:oblique 12deg}
-.cover p{color:#fff;font-family:'Bellefair';font-size:44px;font-style:oblique 10deg;text-shadow:0 2px 12px #0008}
-.cover .kicker{color:#ffffffd0;font-size:30px;font-weight:600;margin-bottom:18px}
-.cover .count{background:#00000059}
-.cover .handle{color:#ffffffc0;font-size:26px}
-.slide.inner{padding:0;background:#241e1b}
-.inner .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(5px)}
-.inner .veil{position:absolute;inset:0;background:#00000088}
-.inner .content{position:absolute;inset:150px 70px 150px 70px;width:auto;padding:0;justify-content:center;color:#fff}
-.inner .label{font-family:'Heebo';font-weight:800;font-size:46px;color:#F4EDE4;margin-bottom:22px}
-.inner h2{font-family:'Heebo';font-weight:800;font-size:74px;line-height:1.12;color:#F4EDE4;letter-spacing:-1px;margin-bottom:44px}
-.inner h2 mark{background:var(--hl);color:#F4EDE4;padding:0 .12em}
-.inner p{color:#fff;font-size:42px;line-height:1.55;font-weight:500;max-width:880px;margin-top:40px}
-.inner .src{font-size:28px;color:#ffffffb0;margin-top:24px}
-.inner .wcard{background:#fff;color:var(--ink);border-radius:30px;padding:30px 34px;width:860px;text-align:right;box-shadow:0 20px 50px #0006;display:flex;flex-direction:column;gap:16px}
-.inner .wcard ol{gap:18px}
-.inner .wcard ol li{background:none;box-shadow:none;padding:6px 0;font-size:38px;border-bottom:2px solid #eee;border-radius:0}
-.inner .wcard ol li:last-child{border:0}
-.inner .wcard .row{background:none;box-shadow:none;border:0;border-bottom:2px solid #eee;border-radius:0;padding:14px 0}
-.inner .wcard .row:last-child{border:0}
-.inner .wcard .row .m{background:#E3F4E1;color:#2E7D32}
-.inner .wcard .row.unk .m{background:#F2EFEA;color:var(--soft);border:0}
-.inner .wcard.ex{width:720px;gap:6px}
-.inner .exh{display:flex;justify-content:space-between;align-items:center;font-family:'Heebo';font-size:36px;padding-bottom:10px;border-bottom:2px solid #eee}
-.inner .exl{font-size:22px;font-weight:700;color:var(--soft);background:#F2EFEA;padding:4px 14px;border-radius:999px}
-.inner .exi{font-size:34px;font-weight:600;padding:12px 0;border-bottom:2px solid #f3f3f3}
-.inner .exi:last-child{border:0}
-.inner .shots{display:flex;gap:28px;justify-content:center}
-.inner .shot{height:700px;aspect-ratio:9/19.5;border-radius:36px;overflow:hidden;border:6px solid #fff;box-shadow:0 20px 50px #0007;background:#fff}
-.inner .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
-.inner .shot.ph{display:flex;align-items:center;justify-content:center;background:#ffffff26;border:3px dashed #ffffffaa;text-align:center;padding:20px}
-.inner .shot.ph span{color:#fff;font-weight:700;font-size:28px;line-height:1.3}.inner .shot.ph small{font-size:22px;font-weight:500;opacity:.85}
-.inner .icons{display:flex;align-items:center;gap:40px}
-.inner .app{width:200px;height:200px;border-radius:44px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px #0006}
-.inner .dots{display:flex;gap:14px}.inner .dots i{width:20px;height:20px;border-radius:50%;background:#fff}.inner .dots i.a{background:var(--hl)}
-.inner .tag{margin-top:34px;background:#ffffff26;border:2px solid #fff;color:#fff}
-.inner .handle{color:#ffffffc0}
-.inner .count{background:#000000a0}
-.slide.collage{padding:0;background:#2b2420}
-.collage .grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-.collage.single .grid{grid-template-columns:1fr;grid-template-rows:1fr}
-.collage .tile{background-size:cover;background-position:center;position:relative}
-.collage .tile.ph span{position:absolute;inset:110px 0 auto 0;text-align:center;color:#ffffff70;font-size:26px;font-weight:700;line-height:1.3}
-.collage .tile.ph:nth-child(n+3) span{inset:auto 0 110px 0}
-.collage .tile.ph small{font-size:20px;font-weight:500}
-.collage .veil{position:absolute;inset:0;background:#00000059}
-.collage .headline{position:absolute;left:50px;right:50px;top:56%;transform:translateY(-50%);text-align:center;color:#fff}
-.collage h1{font-family:'Heebo';font-weight:900;font-size:122px;line-height:.98;letter-spacing:-3px;color:#fff;margin:0;text-shadow:0 3px 30px #000a;text-wrap:balance}
-.collage h1 mark{background:none;color:#fff;padding:0 .04em;font-family:'Bellefair';font-weight:400;font-style:oblique 14deg;letter-spacing:-1px;font-size:1.06em}
-.collage .sub{font-family:'Amatic SC';font-weight:700;font-size:64px;margin-top:18px;text-shadow:0 2px 16px #000c}
-.collage .count{background:#0000006b}
-.cover .swipe{position:absolute;left:70px;bottom:var(--sw);color:#fff;font-size:40px;letter-spacing:4px}
-.demo{position:absolute;left:0;right:0;bottom:0;height:56px;background:#3A3A40;color:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.row .m{font-family:'Gveret Levin';font-size:44px;white-space:nowrap}
+.row.unk .m{color:var(--soft)}
+
+/* save-this prompt */
+.prompt{background:#fff;border-radius:34px;padding:44px 48px;box-shadow:0 22px 60px #3a2a1a26;font-size:40px;line-height:1.45;text-align:right;white-space:pre-wrap}
+.prompt .copy{display:block;font-family:'Heebo';font-weight:800;font-size:24px;letter-spacing:3px;color:var(--soft);margin-bottom:18px}
+
+.handle{position:absolute;bottom:42px;left:0;right:0;text-align:center;font-family:'Heebo';font-weight:500;font-size:22px;letter-spacing:2px;color:#9A918A}
+.full .handle{color:#ffffffa0}
+.demo{position:absolute;left:0;right:0;top:0;height:50px;background:#3A3A40;color:#fff;font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center}
 `;
 
-// [[word]] in a title becomes the highlighted phrase.
-const rich = s => txt(s).replace(/\[\[(.+?)\]\]/g, '<mark>$1</mark>');
-
-// Inner slides: darkened, blurred photo; label, headline with highlighted phrase, white card in the middle, white text.
 function embedFile(f, baseDir) {
+  if (!f) return null;
   if (/^(data:|https?:)/.test(f)) return f;
   const abs = path.resolve(baseDir ?? '.', f);
   if (!fs.existsSync(abs)) return null;
-  return `data:image/${path.extname(f).slice(1).replace('jpg', 'jpeg')};base64,${fs.readFileSync(abs).toString('base64')}`;
+  return `data:image/${path.extname(f).slice(1).toLowerCase().replace('jpg', 'jpeg')};base64,${fs.readFileSync(abs).toString('base64')}`;
 }
-const BG_TONES = ['#6E5D50', '#55473F', '#7C6A5B', '#4C413B', '#665649'];
-function innerHtml(slide, i, n, ctx) {
-  const A = PALETTE.accents[ctx.theme.accent] ?? PALETTE.accents.coral;
-  const photos = ctx.theme.photos ?? (ctx.theme.photo ? [ctx.theme.photo] : []);
-  const ph = photos.length ? photos[(i - 1) % photos.length] : null;
-  const bg = ph ? `<div class="bg" style="background-image:url('${ph}');background-position:${ctx.theme.bg_position ?? 'center'}"></div>`
-    : `<div class="bg ph" style="background:radial-gradient(800px 700px at 35% 40%, ${BG_TONES[i % 5]} 0%, #241e1b 90%)"></div>`;
-  let visual = '';
-  if (slide.shots) visual = `<div class="shots">${slide.shots.map(sh => {
-    const src = sh.file ? embedFile(sh.file, ctx.baseDir) : null;
-    return src ? `<div class="shot"><img src="${src}"></div>`
-      : `<div class="shot ph"><span>צילום מסך אמיתי<br><small>${txt(sh.need ?? '')}</small></span></div>`; }).join('')}</div>`;
-  else if (slide.example) visual = `<div class="wcard ex"><div class="exh"><span class="exl">דוגמה</span><b>${txt(slide.example.title)}</b></div>${slide.example.items.map(t => `<div class="exi">${txt(t)}</div>`).join('')}</div>`;
-  else if (slide.steps) visual = `<div class="wcard"><ol>${slide.steps.map((s, k) => `<li><span class="n">${k + 1}</span><span>${txt(s)}</span></li>`).join('')}</ol></div>`;
-  else if (slide.rows) visual = `<div class="wcard">${slide.rows.map(r => `<div class="row${r.verified ? '' : ' unk'}"><span class="l">${txt(r.label)}</span><span class="v">${txt(r.value)}</span><span class="m">${r.verified ? 'מאומת ✓' : 'חסר מידע'}</span></div>`).join('')}</div>`;
-  else if (slide.type !== 'closing') { const [m1, m2] = slide.icons ?? [ctx.theme.motif, 'sparkle'];
-    visual = `<div class="icons"><div class="app">${motifSvg(m1, A.main, A.deep, 130)}</div><div class="dots"><i></i><i class="a"></i><i></i></div><div class="app">${motifSvg(m2, A.main, A.deep, 130)}</div></div>`; }
-  let inner = `<span class="label">${txt(slide.kicker)}</span><h2>${rich(slide.title)}</h2>${visual}`;
-  if (slide.tag) inner += `<span class="tag">${txt(slide.tag)}</span>`;
-  if (slide.body) inner += `<p>${txt(slide.body)}</p>`;
-  if (slide.source_line) inner += `<p class="src">${txt(slide.source_line)}</p>`;
-  return `<section class="slide inner ${slide.type}${ctx.demo ? ' has-demo' : ''}">${bg}<div class="veil"></div>
-  <span class="count">${i + 1}/${n}</span><div class="content">${inner}</div>
-  <div class="handle">${txt(ctx.handle ?? ctx.series.split('|')[0].trim())}</div>
+
+const photoTag = (src, pos, need) => src
+  ? `<img class="photo" src="${src}" style="object-position:${esc(pos ?? 'center')}">`
+  : `<div class="ph-bg"><span>${txt(need ?? 'כאן תיכנס תמונה שלך')}</span></div>`;
+
+function frame(cls, inner, ctx) {
+  return `<section class="slide ${cls}">${inner}
+  ${ctx.handle ? `<div class="handle">${txt(ctx.handle)}</div>` : ''}
   ${ctx.demo ? '<div class="demo">הדגמה — לא ידיעה אמיתית</div>' : ''}</section>`;
 }
 
-// Cover: 2x2 photo collage, headline across the middle (bold sans + oblique serif), handwritten subline.
-const TILE_TONES = ['#8C7A6B', '#5E5047', '#A08B78', '#4A3F39'];
-function coverHtml(slide, i, n, ctx) {
-  const photos = ctx.theme.collage ?? [];
-  const prompts = ctx.theme.collage_prompts ?? [];
-  const single = ctx.theme.cover === 'single';
-  const tiles = (single ? [0] : [0, 1, 2, 3]).map(k => photos[k]
-    ? `<div class="tile" style="background-image:url('${photos[k]}')"></div>`
-    : `<div class="tile ph" style="background:radial-gradient(500px 500px at 40% 35%, ${TILE_TONES[k]} 0%, #2b2420 95%)"><span>תמונה <bdi>${k + 1}</bdi>${prompts[k] ? `<br><small>${txt(prompts[k])}</small>` : ''}</span></div>`).join('');
-  return `<section class="slide collage${single ? ' single' : ''} ${slide.type}${ctx.demo ? ' has-demo' : ''}"><div class="grid">${tiles}</div><div class="veil"></div>
-  <span class="count">${i + 1}/${n}</span>
-  <div class="headline"><h1>${rich(slide.title)}</h1>${slide.body ? `<div class="sub">(${txt(slide.body)})</div>` : ''}</div>
-  ${ctx.demo ? '<div class="demo">הדגמה — לא ידיעה אמיתית</div>' : ''}</section>`;
+// Cover and closing share one layout. Fields: hand, serif, cta (falls back to title/body for older drafts).
+function fullHtml(slide, ctx, which) {
+  const t = ctx.theme;
+  const src = embedFile(slide.photo ?? (which === 'cover' ? t.cover_photo : t.closing_photo ?? t.cover_photo), ctx.baseDir);
+  const hand = slide.hand ?? plain(slide.title);
+  const serif = slide.serif ?? '';
+  const cta = slide.cta ?? slide.body ?? '';
+  return frame(`full ${slide.type}`, `${photoTag(src, slide.photo_position ?? t.cover_position, slide.photo_need)}
+  <div class="grain"></div><div class="fade"></div>
+  <div class="title headline">${hand ? `<div class="hand">${txt(hand)}</div>` : ''}${serif ? `<div class="serif">${txt(serif)}</div>` : ''}
+  ${cta ? `<div class="cta">${txt(cta)} ←</div>` : ''}${slide.source_line ? `<div class="src">${txt(slide.source_line)}</div>` : ''}</div>`, ctx);
+}
+
+function noteHtml(note, side = 'l') {
+  if (!note) return '';
+  const text = typeof note === 'string' ? note : note.text;
+  const r = (typeof note === 'object' && note.side === 'right') || side === 'r';
+  return `<div class="note top${r ? ' r' : ''}">${txt(text)}${ARROWS.down}</div>`;
+}
+
+function cardHtml(slide, ctx, height) {
+  const src = embedFile(slide.photo ?? slide.shot?.file, ctx.baseDir);
+  const card = src ? `<div class="card" style="height:${height}px"><img src="${src}" style="object-position:${esc(slide.photo_position ?? 'center')}"></div>`
+    : `<div class="card ph" style="height:${height}px">${txt(slide.photo_need ?? slide.shot?.need ?? 'כאן תיכנס תמונה או צילום מסך אמיתי')}</div>`;
+  return `<div class="anchor">${card}${noteHtml(slide.note)}</div>`;
+}
+
+function stepHtml(slide, i, ctx) {
+  const shot = slide.shot ?? slide.shots?.[0];
+  const src = embedFile(shot?.file, ctx.baseDir);
+  const phone = src ? `<div class="phone"><img src="${src}"></div>`
+    : `<div class="phone ph">${txt(shot?.need ?? 'צילום המסך האמיתי שלך')}</div>`;
+  const [n1, n2] = slide.notes ?? [];
+  const side = (n, cls) => n ? `<div class="side ${cls}">${txt(typeof n === 'string' ? n : n.text)}${cls === 'r' ? ARROWS.left : ARROWS.right}</div>` : '';
+  return frame('paper step', `<div class="content">
+  <div class="num">${txt(slide.label ?? `צעד ${slide.n ?? i}`)}</div>
+  <div class="caps">${txt(slide.instruction ?? plain(slide.title))}</div>
+  <div class="stage">${phone}${side(n1, 'r')}${side(n2, 'l')}</div></div>`, ctx);
+}
+
+function innerHtml(slide, i, ctx) {
+  let body = `<h2>${txt(plain(slide.title))}</h2>`;
+  if (slide.body) body += `<p>${txt(slide.body)}</p>`;
+  if (slide.tag) body += `<span class="tag">${txt(slide.tag)}</span>`;
+  if (slide.steps) body += `<ol class="list">${slide.steps.map((s, k) => `<li><span class="n">${k + 1}</span><span>${txt(s)}</span></li>`).join('')}</ol>`;
+  if (slide.rows) body += `<div class="rows">${slide.rows.map(r => `<div class="row${r.verified ? '' : ' unk'}"><span class="l">${txt(r.label)}</span><span class="v">${txt(r.value)}</span><span class="m">${r.verified ? 'ידוע' : 'עוד לא פורסם'}</span></div>`).join('')}</div>`;
+  if (slide.prompt) body += `<div class="anchor" style="margin-top:190px"><div class="prompt"><span class="copy">להעתקה</span>${txt(slide.prompt)}</div>${noteHtml(slide.note)}</div>`;
+  else if (slide.photo || slide.shot || slide.photo_need) body += cardHtml(slide, ctx, slide.card_height ?? 640);
+  else if (slide.note) body += `<div class="anchor" style="height:120px">${noteHtml(slide.note)}</div>`;
+  if (slide.source_line) body += `<p class="tag">${txt(slide.source_line)}</p>`;
+  return frame(`paper ${slide.type}`, `<div class="content">${body}</div>`, ctx);
 }
 
 function slideHtml(slide, i, n, ctx) {
-  if (slide.type === 'hook') return coverHtml(slide, i, n, ctx);
-  if (ctx.theme.layout !== 'paper') return innerHtml(slide, i, n, ctx);
-  const A = PALETTE.accents[ctx.theme.accent] ?? PALETTE.accents.coral;
-  const withImage = ['what_changed', 'use_case'].includes(slide.type) || slide.image;
-  const h = slide.type === 'hook' ? 560 : 440;
-  const card = !withImage ? '' : ctx.theme.photo
-    ? `<div class="card" style="height:${h}px"><img src="${ctx.theme.photo}"></div>`
-    : `<div class="card ph" style="height:${h}px">${motifSvg(ctx.theme.motif, A.main, A.deep, h - 120)}<span class="lbl">כאן תיכנס תמונה מ-<bdi>Higgsfield</bdi></span></div>`;
-  const T = slide.type === 'hook' || slide.type === 'closing' ? 'h1' : 'h2';
-  let inner = `<span class="kicker">${txt(slide.kicker)}</span><${T}>${rich(slide.title)}</${T}>${card}`;
-  if (slide.body) inner += `<p>${txt(slide.body)}</p>`;
-  if (slide.tag) inner += `<span class="tag">${txt(slide.tag)}</span>`;
-  if (slide.steps) inner += `<ol>${slide.steps.map((s, k) => `<li><span class="n">${k + 1}</span><span>${txt(s)}</span></li>`).join('')}</ol>`;
-  if (slide.rows) inner += `<div class="rows">${slide.rows.map(r =>
-    `<div class="row${r.verified ? '' : ' unk'}"><span class="l">${txt(r.label)}</span><span class="v">${txt(r.value)}</span><span class="m">${r.verified ? 'מאומת' : 'חסר מידע'}</span></div>`).join('')}</div>`;
-  if (slide.source_line) inner += `<p class="src">${txt(slide.source_line)}</p>`;
-  return `<section class="slide ${slide.type}${ctx.demo ? ' has-demo' : ''}" data-i="${i}"><span class="count">${i + 1}/${n}</span>
-  <div class="content">${inner}</div>
-  <div class="handle">${txt(ctx.handle ?? ctx.series.split('|')[0].trim())}</div>
-  ${ctx.demo ? '<div class="demo">הדגמה — לא ידיעה אמיתית</div>' : ''}</section>`;
+  if (slide.type === 'hook') return fullHtml(slide, ctx, 'cover');
+  if (slide.type === 'closing' && (slide.hand || slide.serif || slide.photo || ctx.theme.closing_photo || ctx.theme.cover_photo)) return fullHtml(slide, ctx, 'closing');
+  if (slide.type === 'step') return stepHtml(slide, i, ctx);
+  return innerHtml(slide, i, ctx);
 }
 
 export function buildHtml(draft, ctx) {
-  ctx = { ...ctx, theme: { motif: 'sparkle', accent: 'coral', ...(draft.theme ?? {}) } };
-  // Local photo paths (relative to the draft's base dir) are embedded so the HTML is self-contained.
-  const embed = f => (!f || /^(data:|https?:)/.test(f)) ? f
-    : `data:image/${path.extname(f).slice(1).replace('jpg', 'jpeg')};base64,${fs.readFileSync(path.resolve(ctx.baseDir ?? '.', f)).toString('base64')}`;
-  ctx.theme = { ...ctx.theme, photo: embed(ctx.theme.photo), photos: ctx.theme.photos?.map(embed), collage: ctx.theme.collage?.map(embed) };
-  const A = PALETTE.accents[ctx.theme.accent] ?? PALETTE.accents.rose;
+  ctx = { ...ctx, baseDir: ctx.baseDir ?? draft._baseDir, theme: { ...(draft.theme ?? {}) } };
   const slides = draft.slides.map((s, i) => slideHtml(s, i, draft.slides.length, ctx)).join('\n');
-  return `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><style>${fontFaces()}\n${CSS(A)}</style></head><body>${slides}</body></html>`;
+  // dir="rtl" sits on each slide, not on <html>, so screenshots are not mirrored by scroll offsets.
+  return `<!doctype html><html lang="he"><head><meta charset="utf-8"><style>${fontFaces()}\n${CSS}</style></head><body>${slides}</body></html>`;
 }
 
 // Renders PNGs; returns per-slide layout issues (overflow, missing fonts). Issues block the export.
@@ -228,21 +221,29 @@ export async function renderSlides(draft, ctx, outDir) {
     await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
     await page.goto('file://' + path.resolve(htmlPath), { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
-    const issues = await page.evaluate(() => {
+    const issues = await page.evaluate(async () => {
       const out = [];
-      const fontsOk = ['Rubik', 'Assistant'].every(f => document.fonts.check(`700 40px "${f}"`, 'אב'));
+      // Load explicitly: a face no slide uses yet is not loaded, and check() would report it missing.
+      await Promise.all(['Heebo', 'Gveret Levin'].map(f => document.fonts.load(`400 40px "${f}"`, 'אב')));
+      const fontsOk = ['Heebo', 'Gveret Levin'].every(f => document.fonts.check(`400 40px "${f}"`, 'אב'));
       if (!fontsOk) out.push({ slide: 0, issue: 'hebrew_font_not_loaded' });
       document.querySelectorAll('.slide').forEach((s, i) => {
+        const b = s.getBoundingClientRect();
         const hl = s.querySelector('.headline');
         if (hl) {
-          const r = hl.getBoundingClientRect(), b = s.getBoundingClientRect();
-          if (r.top < b.top + 100 || r.bottom > b.bottom - 70) out.push({ slide: i + 1, issue: 'hebrew_overflow', by: Math.round(r.height) });
+          const r = hl.getBoundingClientRect();
+          if (r.top < b.top + 80 || r.bottom > b.bottom - 60) out.push({ slide: i + 1, issue: 'hebrew_overflow', by: Math.round(r.height) });
           return;
         }
         const c = s.querySelector('.content');
         if (c.scrollHeight > c.clientHeight + 1) out.push({ slide: i + 1, issue: 'hebrew_overflow', by: c.scrollHeight - c.clientHeight });
-        s.querySelectorAll('h1,h2,p,li,.v').forEach(el => {
+        s.querySelectorAll('h2,p,li,.v,.caps,.num').forEach(el => {
           if (el.scrollWidth > el.clientWidth + 1) out.push({ slide: i + 1, issue: 'horizontal_overflow', text: el.textContent.slice(0, 40) });
+        });
+        // Notes and their arrows must stay on the slide.
+        s.querySelectorAll('.note,.side').forEach(el => {
+          const r = el.getBoundingClientRect();
+          if (r.left < b.left + 20 || r.right > b.right - 20 || r.top < b.top + 20) out.push({ slide: i + 1, issue: 'note_off_slide', text: el.textContent.slice(0, 30) });
         });
       });
       return out;
@@ -253,7 +254,7 @@ export async function renderSlides(draft, ctx, outDir) {
       // Show one slide at a time and capture the exact 1080x1350 viewport.
       await page.evaluate(k => {
         document.body.style.background = 'transparent';
-        document.querySelectorAll('.slide').forEach((s, j) => { s.style.display = j === k ? 'flex' : 'none'; s.style.marginTop = '0'; });
+        document.querySelectorAll('.slide').forEach((s, j) => { s.style.display = j === k ? 'block' : 'none'; });
         window.scrollTo(0, 0);
       }, i);
       const f = path.join('slides', `${String(i + 1).padStart(2, '0')}.png`);

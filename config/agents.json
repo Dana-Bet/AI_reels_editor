@@ -258,12 +258,12 @@
         },
         {
           "id": "light-carousel-template",
-          "status": "planned",
+          "status": "configured",
           "requires": [
             "apps/news-carousel/src/render.js updated to the light template in docs/brand.md"
           ],
-          "evidence": null,
-          "notes": "Template defined 2026-12-17; the renderer still draws the old dark look."
+          "evidence": "2026-12-20: real Rundown story (Google Lyria 4) rendered 8 slides with no layout issues; frames inspected; 8/8 tests pass",
+          "notes": "Renderer draws the light template since 2026-12-20. Verified only after Dana approves a real carousel with her own screenshots."
         }
       ]
     },

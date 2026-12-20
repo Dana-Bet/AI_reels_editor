@@ -18,7 +18,7 @@ One verified story → six 1080×1350 PNG slides, caption, content.json, sources
 | Verification | **Mock**: demo evidence file stands in for primary sources. Live verification not wired |
 | Slide text + caption | **Fixture** for the demo story. Live writing by Claude not wired (needs `ANTHROPIC_API_KEY` in env/secret store) |
 | Claim → source check | Working: a fact shown as known but missing in the source blocks the story |
-| Renderer (HTML/CSS → headless Chrome → PNG) | Working: cover: full-bleed photo + Frank Ruhl Libre / Bellefair headline; inner slides: paper texture, Rubik headline with highlighted phrase ([[...]]), photo card, Assistant body, RTL, Latin names isolated, overflow check |
+| Renderer (HTML/CSS → headless Chrome → PNG) | Working: Dana's light template (2026-12-20): photo cover and closing with a bottom fade, Gveret Levin handwriting + Bellefair serif, off-white inner slides, photo/screenshot cards, handwritten notes with drawn arrows, Karantina step numbers, a copyable prompt card; RTL, Latin names isolated, overflow and off-slide-note checks |
 | Dedupe / revisions / resume | Working, tested (JSON state on disk) |
 | Budget caps + illustration provider | **Mock provider only**; illustrations off by default, no paid calls |
 | Scheduler | **Not active**. Manual run only |
