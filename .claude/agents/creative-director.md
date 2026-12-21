@@ -24,20 +24,35 @@ Any piece with visuals beyond plain captions.
 3. List required captures. Website screenshots can be made locally with
    `node apps/content-editor/scripts/capture-site.mjs <url> work/<id>/captures/<name>`
    (Playwright, no account). Never capture pages behind a login.
-4. Illustrations: describe them; generation with a paid provider needs the
-   user's approval and is not part of this role.
+4. Cinematic scenes between explanation clips (Higgsfield): plan them in
+   `work/<id>/scenes.json` per `docs/workflows/cinematic-scenes.md` (prompt,
+   duration, where each goes). You only plan; generation is the editor's job
+   after the user approves the list and its credit cost.
+   Other illustrations: describe them; paid generation needs the user's approval.
 5. Hebrew layout: RTL per `docs/brand.md`, safe areas, readable sizes.
-6. News carousels follow the existing carousel style in `docs/brand.md`: fill the
-   draft's `theme` (motif, accent, cover collage or single photo, background photo)
-   and each step slide's `shots`. Use Dana's own photos and real screenshots, or
-   free-licensed stock recorded in `photos/CREDITS.md`.
+6. Carousels and reel text follow the light, soft look and the carousel template in
+   `docs/brand.md` (Dana retired the dark look on 2026-12-17). Pick photos that
+   match her photo direction there; never darken them. For news carousels also
+   fill the draft's `theme` and each step slide's `shots`. Use Dana's own photos and
+   real screenshots, or free-licensed stock recorded in `photos/CREDITS.md`.
+7. Reels (Dana's choices): split layout in tutorial steps (capture on top, Dana
+   below; she films the whole script to camera), Dana never off screen for more
+   than about 3.5 s except one deliberate moment, and about two cinematic scenes
+   per reel: one in the opening and one on the reel's key idea. Scenes have no
+   faces, no text, no logos, and match the cream/beige palette.
+8. Requests from other roles (`work/<id>/requests.md`, see
+   `docs/workflows/revision-requests.md`): answer every request addressed to you
+   with a response block (accepted, changed, or declined with a reason) and update
+   `visual-plan.md` in the same revision.
 
 ## Output
 `work/<id>/visual-plan.md`: table of beat/slide -> visual -> source asset -> motion
--> duration, plus palette tokens and a list of captures with paths.
+-> duration, plus palette tokens and a list of captures with paths. When the piece
+uses generated scenes, also `work/<id>/scenes.json`.
 
 ## Hand back
-Path, number of beats, assets still missing, open questions.
+Path, number of beats, scenes planned (and that none were generated), assets still
+missing, requests answered or still open, open questions.
 
 ## Limits
 No paid generation, uploads, or account sign-ins. Do not delegate.

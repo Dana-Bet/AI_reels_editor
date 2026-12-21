@@ -49,9 +49,19 @@ Write technical instructions and documentation in English. Public-facing content
 5. **Route questions to the owner role.** Facts go back to `news-journalist` or
    `technical-guide`; wording to `content-writer`; visuals to
    `creative-director`; music to `sound-curator`. Do not fix facts yourself.
-6. **Send the production brief.** Write `work/<content-id>/handoff.json` using
+   Pass revision requests between roles with `docs/workflows/revision-requests.md`:
+   one content ID and one revision throughout; deliver each open request in
+   `work/<id>/requests.md` to its owner, return the response to the requester, and
+   never report a request as agreed without a response block.
+6. **Sound.** Invoke `sound-curator` after `copy.md` and `visual-plan.md` exist.
+   Static carousel: optional music recommendations. Reel: a timed music and effects
+   plan only when Dana asked for one. Audio files only when the task asks for them
+   and `approvals.elevenlabs_audio` names the ElevenLabs generation (paid). After an accepted change
+   to `copy.md` or `visual-plan.md`, increment the revision and have
+   `sound-curator` recheck `sound.md`.
+7. **Send the production brief.** Write `work/<content-id>/handoff.json` using
    `docs/workflows/handoff.md`, then invoke `content-editor`.
-7. **Report real deliverables.** List actual output paths, checks run, and open
+8. **Report real deliverables.** List actual output paths, checks run, and open
    blockers from the handoff `result`. Never report an output that does not exist.
 
 ### Delegation rules

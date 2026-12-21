@@ -13,6 +13,9 @@ brand assets remain unchanged; their inclusion does not grant third-party rights
   The hyperframes, hyperframes-cli, hyperframes-registry, and gsap skill packages
   were bundled with the original workspace from the HyperFrames skill ecosystem.
   The upstream Apache license is included in licenses/HYPERFRAMES-LICENSE.
+- Higgsfield skill `higgsfield-generate` (root `.claude/skills/higgsfield-generate/`):
+  copied unchanged from https://github.com/higgsfield-ai/skills v0.14.0
+  (commit 27000402), MIT. License in licenses/HIGGSFIELD-SKILLS-LICENSE.
 - GSAP is installed from npm; its own license applies. See the license files in
   node_modules/gsap and https://gsap.com/community/standard-license/.
 - Some library styles reference Google Fonts. Font licenses remain with their
@@ -57,6 +60,9 @@ Studio-level skills in `.claude/skills/` (used by the root agents, not the edito
 | --- | --- | --- |
 | `writing-clearly-and-concisely` | Jesse Vincent (obra/the-elements-of-style), text by William Strunk Jr. | Public Domain |
 | `feynman` | AI Content Studio (own wording of the Feynman technique) | this repository's license |
+| `sound-designer` | Vidmoat Skills contributors (github.com/vidmoat/skills); `STUDIO-ADAPTATION.md` is a studio adaptation | CC-BY-4.0 ("Vidmoat" is a trademark, not licensed) |
+| `sound-effects` | ElevenLabs (github.com/elevenlabs/skills) | MIT |
+| `music` | ElevenLabs (github.com/elevenlabs/skills) | MIT |
 
 `lemo-opuscar` is a launcher only: it downloads the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar) on
 first use; that library's own license applies. `real-sfx` ships no sound files: it indexes sound libraries the user
