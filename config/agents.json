@@ -219,7 +219,8 @@
       ],
       "outputs": [
         "work/<content-id>/visual-plan.md",
-        "work/<content-id>/captures/"
+        "work/<content-id>/captures/",
+        "work/<content-id>/scenes.json"
       ],
       "capabilities": [
         {
@@ -243,6 +244,14 @@
           "status": "planned",
           "requires": [
             "A provider the user approves; paid generation is off by default"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "plan-cinematic-scenes",
+          "status": "configured",
+          "requires": [
+            "docs/workflows/cinematic-scenes.md"
           ],
           "evidence": null
         }
@@ -300,7 +309,8 @@
       "outputs": [
         "apps/content-editor/video-projects/<content-id>/renders/",
         "work/<content-id>/handoff.json#result",
-        "apps/news-carousel/<output_dir>/<story-id>/"
+        "apps/news-carousel/<output_dir>/<story-id>/",
+        "work/<content-id>/scenes/"
       ],
       "capabilities": [
         {
@@ -418,6 +428,16 @@
             "Higgsfield connection, verified billing, budget caps; mock provider only today"
           ],
           "evidence": null
+        },
+        {
+          "id": "cinematic-scenes-higgsfield",
+          "status": "blocked",
+          "requires": [
+            "Dana: Higgsfield connector (cloud) or npm install -g @higgsfield/cli + higgsfield auth login (her computer)",
+            "Uses Plus subscription credits; generate only with approvals.higgsfield_scenes"
+          ],
+          "evidence": null,
+          "notes": "CLI 1.2.2 installed and inspected here (commands, flags); no signed-in generation run yet."
         },
         {
           "id": "instagram-publishing",
