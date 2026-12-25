@@ -28,6 +28,8 @@ Write technical instructions and documentation in English. Public-facing content
 | `docs/brand.md` | Audience, voice, visual defaults, factual standards. Read before any brief. |
 | `docs/workflows/` | Routing, handoff format, and the manager-to-editor procedure. |
 | `docs/migration.md` | Layout history, commands, and validation evidence. |
+| `docs/tools.md` | Toolchain (FFmpeg 7+, Whisper, HyperFrames, yt-dlp, Python, Chrome) and the Buffer MCP. |
+| `.mcp.json` | Project MCP servers: Buffer (OAuth sign-in on first use). |
 | `examples/handoff/` | A small, non-sensitive handoff used for local demonstrations. |
 | `work/<content-id>/` | Local working folder per piece (Git-ignored). |
 
@@ -75,6 +77,8 @@ Read `docs/brand.md`. In short:
 - Analysis separates observations, hypotheses, and missing data.
 - No paid generation, new accounts, publishing, or uploads without the user's
   explicit approval for that specific action. Never print secrets.
+- Buffer: drafts and ideas only when asked; scheduling or publishing a post needs
+  the user's explicit approval for that post.
 
 ## Commands (from the repository root)
 

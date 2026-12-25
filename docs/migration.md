@@ -129,8 +129,8 @@ Environment: Linux container, Node 22.23.5, npm 10.9.9, Google Chrome, ffmpeg
 Findings:
 
 - `test:media` failure is pre-existing and environmental: the cut tools pass
-  `-/filter_complex`, an ffmpeg 7+ option. With ffmpeg 7 it should pass; not
-  verified here. Applying cuts to footage is therefore untested in this run.
+  `-/filter_complex`, an ffmpeg 7+ option. Update 2026-12-25: with ffmpeg 9 it
+  passes (`docs/tools.md`).
 - HyperFrames lint rejects `dir="rtl"` on `<html>` (`html_dir_attribute_breaks_render`:
   renders blank). Put `dir="rtl"` on text containers instead. Recorded in
   `docs/brand.md` and the `content-editor` agent.

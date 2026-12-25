@@ -1,12 +1,23 @@
 {
   "$comment": "Capability registry. Status values: planned (described, not operationally configured), configured (instructions and invocation available, not verified here), verified (the documented operation completed; see evidence), blocked (a named prerequisite is missing or the behavior fails). Update a status only with evidence.",
-  "updated": "2026-12-17",
-  "verification_environment": "Linux container, Node 22.23.5, npm 10.9.9, Google Chrome, ffmpeg 6.1.1. Not yet re-run on the user's own machine.",
+  "updated": "2026-12-25",
+  "verification_environment": "Linux cloud container: Node 22.23.5, npm 10.9.9, Google Chrome, ffmpeg 9.0.2 (imageio-ffmpeg) with ffprobe 6.1.1, whisper.cpp v1.9.6, yt-dlp 2026.12.12, Python 3.13. Setup: scripts/setup-cloud-tools.sh. Not yet re-run on Dana's machine.",
   "manager": {
     "role": "content-manager",
     "invocation": "Main Claude Code session started at the repository root, guided by CLAUDE.md",
     "status": "configured",
-    "notes": "Not an unattended service. Scheduling is future work (apps/content-manager/)."
+    "notes": "Not an unattended service. Scheduling is future work (apps/content-manager/).",
+    "capabilities": [
+      {
+        "id": "buffer-drafts-and-scheduling",
+        "status": "blocked",
+        "requires": [
+          "Dana signs in to Buffer (OAuth) via /mcp in Claude Code (.mcp.json) or the Buffer connector in Claude",
+          "Explicit approval per post before scheduling or publishing"
+        ],
+        "evidence": null
+      }
+    ]
   },
   "agents": [
     {
@@ -354,19 +365,21 @@
         },
         {
           "id": "apply-cuts-with-ffmpeg",
-          "status": "blocked",
+          "status": "verified",
           "requires": [
-            "ffmpeg 7 or newer (uses -/filter_complex); this environment has 6.1.1. Pre-existing, not caused by the move."
+            "ffmpeg 7 or newer (verified with 9.0.2)"
           ],
-          "evidence": "docs/migration.md#validation (npm run test:media fails before and after)"
+          "evidence": "docs/tools.md#verification-2026-12-25 (npm run test:media passes)"
         },
         {
           "id": "local-transcription-whisper",
-          "status": "configured",
+          "status": "verified",
           "requires": [
-            "whisper-cli on PATH or HYPERFRAMES_WHISPER_PATH"
+            "whisper-cli on PATH or HYPERFRAMES_WHISPER_PATH",
+            "A downloaded model"
           ],
-          "evidence": null
+          "evidence": "docs/tools.md#verification-2026-12-25 (English clip, base.en)",
+          "notes": "Hebrew accuracy unverified; use medium or large-v3 for real Hebrew audio."
         },
         {
           "id": "elevenlabs-transcription",
@@ -424,6 +437,15 @@
           "status": "planned",
           "requires": [
             "Out of scope; drafts stay private"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "fetch-reference-video-yt-dlp",
+          "status": "configured",
+          "requires": [
+            "yt-dlp on PATH; network access to the platform",
+            "Reference analysis only"
           ],
           "evidence": null
         }

@@ -29,7 +29,9 @@ The manager has written `work/<content_id>/handoff.json` (format:
   SKILL.md directly by path. Route with `video-editing-god-mode`.
 - Rendering needs Chrome (HyperFrames) and ffmpeg/ffprobe on PATH. The cut tools
   (`cut-silences`, `cut-mistakes` with `--apply`) use the ffmpeg 7+ option
-  `-/filter_complex`; ffmpeg 6 fails with "Option not found".
+  `-/filter_complex`; ffmpeg 6 fails with "Option not found". Tool setup and
+  versions: `docs/tools.md`. Local transcription: `npm --prefix apps/content-editor run
+  transcribe:local -- <file> --model small --language he` (Hebrew) or `--model base.en`.
 
 ## Procedure
 1. Read the handoff. If a required input is missing, set `result.status` to

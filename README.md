@@ -20,7 +20,8 @@ sound) and sends production briefs to the existing video editor.
 
 ## Quick start
 
-Requires Node 22+, Chrome, and ffmpeg (7+ for the footage cut tools).
+Requires Node 22+, Chrome, ffmpeg 7+, whisper.cpp, yt-dlp, and Python 3; see
+[`docs/tools.md`](docs/tools.md) (cloud setup: `scripts/setup-cloud-tools.sh`).
 
 ```bash
 npm --prefix apps/content-editor ci
