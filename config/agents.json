@@ -1,0 +1,464 @@
+{
+  "$comment": "Capability registry. Status values: planned (described, not operationally configured), configured (instructions and invocation available, not verified here), verified (the documented operation completed; see evidence), blocked (a named prerequisite is missing or the behavior fails). Update a status only with evidence.",
+  "updated": "2026-12-26",
+  "verification_environment": "Linux cloud container: Node 22.23.5, npm 10.9.9, Google Chrome, ffmpeg 9.0.2 (imageio-ffmpeg) with ffprobe 6.1.1, whisper.cpp v1.9.6, yt-dlp 2026.12.12, Python 3.13. Setup: scripts/setup-cloud-tools.sh. Not yet re-run on Dana's machine.",
+  "manager": {
+    "role": "content-manager",
+    "invocation": "Main Claude Code session started at the repository root, guided by CLAUDE.md",
+    "status": "configured",
+    "notes": "Not an unattended service. Scheduling is future work (apps/content-manager/).",
+    "capabilities": [
+      {
+        "id": "buffer-drafts-and-scheduling",
+        "status": "blocked",
+        "requires": [
+          "Dana signs in to Buffer (OAuth) via /mcp in Claude Code (.mcp.json) or the Buffer connector in Claude",
+          "Explicit approval per post before scheduling or publishing"
+        ],
+        "evidence": null
+      }
+    ]
+  },
+  "agents": [
+    {
+      "name": "news-journalist",
+      "definition": ".claude/agents/news-journalist.md",
+      "invocation": "Claude Code subagent (manager delegates)",
+      "tools": [
+        "Read",
+        "Write",
+        "Grep",
+        "Glob",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "outputs": [
+        "work/<content-id>/evidence.md",
+        "apps/news-carousel/runs/<run-id>/newsletter.html",
+        "apps/news-carousel/runs/<run-id>/evidence.json"
+      ],
+      "capabilities": [
+        {
+          "id": "verify-public-claims",
+          "status": "configured",
+          "requires": [
+            "Claude Code web tools"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "manual-evidence-for-carousel",
+          "status": "verified",
+          "requires": [
+            "Primary sources reachable by web fetch"
+          ],
+          "evidence": "docs/migration.md#news-carousel-import (real 2026-12-17 Rundown run: evidence.json from claude.com re-rendered pixel-identical)",
+          "notes": "Verified in the AI NEWS LETTER REELS project on 2026-12-17; this repo re-ran its stored output, not a new fetch."
+        },
+        {
+          "id": "read-rss-newsletters",
+          "status": "configured",
+          "requires": [
+            "Network access to rss.beehiiv.com and bensbites.com (not reachable from this environment)"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "read-superhuman-ai-email",
+          "status": "blocked",
+          "requires": [
+            "Sender or Gmail label for Superhuman AI",
+            "Dana's approval for read-only, filtered mail access"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "scheduled-hourly-check",
+          "status": "planned",
+          "requires": [
+            "A scheduler with access to sources and persistent state (apps/content-manager/ or a cloud scheduled task)"
+          ],
+          "evidence": null
+        }
+      ],
+      "sources": "config/news-sources.json"
+    },
+    {
+      "name": "technical-guide",
+      "definition": ".claude/agents/technical-guide.md",
+      "invocation": "Claude Code subagent (manager delegates)",
+      "tools": [
+        "Read",
+        "Write",
+        "Grep",
+        "Glob",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "outputs": [
+        "work/tool-leads/<date>.md",
+        "work/<content-id>/tutorial.md",
+        "work/<content-id>/evidence.md"
+      ],
+      "capabilities": [
+        {
+          "id": "weekly-scout-shortlist",
+          "status": "configured",
+          "requires": [
+            "Claude Code web tools",
+            "A weekly schedule (Sundays 09:00 Israel time)"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "tutorial-brief-from-official-docs",
+          "status": "configured",
+          "requires": [
+            "Claude Code web tools"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "reproduce-steps-in-third-party-products",
+          "status": "blocked",
+          "requires": [
+            "A sandbox or account the user approves for testing; none is configured"
+          ],
+          "evidence": null
+        }
+      ],
+      "sources": "config/news-sources.json"
+    },
+    {
+      "name": "feed-analyst",
+      "definition": ".claude/agents/feed-analyst.md",
+      "invocation": "Claude Code subagent (manager delegates)",
+      "tools": [
+        "Read",
+        "Write",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "outputs": [
+        "work/feed-<YYYY-MM-DD>/feed-analysis.md"
+      ],
+      "capabilities": [
+        {
+          "id": "pull-own-results-instagram-api",
+          "status": "blocked",
+          "requires": [
+            "Creator account (Dana switching 2026-12-17)",
+            "IG_ACCESS_TOKEN and IG_USER_ID secrets (docs/workflows/feed-analysis.md)"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "review-reference-accounts",
+          "status": "blocked",
+          "requires": [
+            "config/reference-accounts.json (2 accounts set)",
+            "Same token: Business Discovery via graph.facebook.com"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "measure-cinematic-scenes",
+          "status": "configured",
+          "requires": [
+            "media_url from Business Discovery",
+            "ffmpeg + trend-style-copy measure.mjs"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "analyze-supplied-instagram-export",
+          "status": "configured",
+          "requires": [
+            "Optional screenshots or exports in work/feed-<date>/inputs/"
+          ],
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "name": "content-writer",
+      "definition": ".claude/agents/content-writer.md",
+      "invocation": "Claude Code subagent (manager delegates)",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Grep",
+        "Glob"
+      ],
+      "outputs": [
+        "work/<content-id>/copy.md",
+        "apps/news-carousel/runs/<run-id>/drafts/<story-id>.json"
+      ],
+      "capabilities": [
+        {
+          "id": "hebrew-hooks-copy-captions-cta",
+          "status": "configured",
+          "requires": [
+            "Reviewed evidence or a no-claims statement"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "carousel-draft-json",
+          "status": "verified",
+          "requires": [
+            "evidence.json for the run"
+          ],
+          "evidence": "docs/migration.md#news-carousel-import (real draft passed the claim check and rendered)",
+          "notes": "Draft written in the AI NEWS LETTER REELS project; re-rendered here."
+        }
+      ]
+    },
+    {
+      "name": "creative-director",
+      "definition": ".claude/agents/creative-director.md",
+      "invocation": "Claude Code subagent (manager delegates)",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "outputs": [
+        "work/<content-id>/visual-plan.md",
+        "work/<content-id>/captures/"
+      ],
+      "capabilities": [
+        {
+          "id": "visual-plan-from-editor-library",
+          "status": "configured",
+          "requires": [
+            "apps/content-editor/style-library/registry.json"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "website-screenshots",
+          "status": "configured",
+          "requires": [
+            "apps/content-editor/scripts/capture-site.mjs (Playwright Chromium)"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "ui-design-guidance",
+          "status": "verified",
+          "requires": [
+            ".claude/skills/ui-ux-pro-max/SKILL.md (Python 3, local data)"
+          ],
+          "evidence": "2026-12-26: search.py --design-system --direction rtl and a Hebrew google-fonts query returned results in the cloud container; see docs/tools.md"
+        },
+        {
+          "id": "generated-illustrations",
+          "status": "planned",
+          "requires": [
+            "A provider the user approves; paid generation is off by default"
+          ],
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "name": "sound-curator",
+      "definition": ".claude/agents/sound-curator.md",
+      "invocation": "Claude Code subagent (manager delegates)",
+      "tools": [
+        "Read",
+        "Write",
+        "Grep",
+        "Glob",
+        "Bash",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "outputs": [
+        "work/<content-id>/sound.md"
+      ],
+      "capabilities": [
+        {
+          "id": "search-bundled-cc0-library",
+          "status": "verified",
+          "requires": [
+            "apps/content-editor/.claude/skills/editing-videos/library/"
+          ],
+          "evidence": "docs/migration.md#validation (search.mjs returned catalog entries after the move)"
+        },
+        {
+          "id": "platform-or-external-music-clearance",
+          "status": "blocked",
+          "requires": [
+            "The user's own check in the platform's music library; licensing cannot be confirmed here"
+          ],
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "name": "content-editor",
+      "definition": ".claude/agents/content-editor.md",
+      "implementation": "apps/content-editor/",
+      "invocation": "Claude Code subagent (manager delegates); also direct sessions in apps/content-editor/ and the editor's watched-folder inbox",
+      "tools": [
+        "Bash",
+        "Read",
+        "Write",
+        "Edit",
+        "Glob",
+        "Grep",
+        "Skill"
+      ],
+      "outputs": [
+        "apps/content-editor/video-projects/<content-id>/renders/",
+        "work/<content-id>/handoff.json#result",
+        "apps/news-carousel/<output_dir>/<story-id>/"
+      ],
+      "capabilities": [
+        {
+          "id": "unit-tests-and-kit-check",
+          "status": "verified",
+          "requires": [
+            "Node >= 22"
+          ],
+          "evidence": "docs/migration.md#validation (11/11 tests, 0 kit errors, 0 skill-mirror discrepancies)"
+        },
+        {
+          "id": "create-project-from-starter",
+          "status": "verified",
+          "requires": [
+            "npm ci in apps/content-editor"
+          ],
+          "evidence": "docs/migration.md#validation"
+        },
+        {
+          "id": "preflight-and-lint",
+          "status": "verified",
+          "requires": [
+            "hyperframes 0.7.109"
+          ],
+          "evidence": "docs/migration.md#validation"
+        },
+        {
+          "id": "render-hyperframes-mp4",
+          "status": "verified",
+          "requires": [
+            "Chrome",
+            "ffmpeg"
+          ],
+          "evidence": "docs/migration.md#validation (starter demo identical before/after; PSNR infinite)"
+        },
+        {
+          "id": "render-hebrew-rtl-title-card",
+          "status": "verified",
+          "requires": [
+            "A Hebrew-capable system font on the render machine"
+          ],
+          "evidence": "docs/migration.md#validation (examples/handoff demo, frames inspected)"
+        },
+        {
+          "id": "silence-and-mistake-edit-lists",
+          "status": "verified",
+          "requires": [
+            "Word-level transcript JSON"
+          ],
+          "evidence": "docs/migration.md#validation (outputs identical before/after)"
+        },
+        {
+          "id": "apply-cuts-with-ffmpeg",
+          "status": "verified",
+          "requires": [
+            "ffmpeg 7 or newer (verified with 9.0.2)"
+          ],
+          "evidence": "docs/tools.md#verification-2026-12-25 (npm run test:media passes)"
+        },
+        {
+          "id": "local-transcription-whisper",
+          "status": "verified",
+          "requires": [
+            "whisper-cli on PATH or HYPERFRAMES_WHISPER_PATH",
+            "A downloaded model"
+          ],
+          "evidence": "docs/tools.md#verification-2026-12-25 (English clip, base.en)",
+          "notes": "Hebrew accuracy unverified; use medium or large-v3 for real Hebrew audio."
+        },
+        {
+          "id": "elevenlabs-transcription",
+          "status": "configured",
+          "requires": [
+            "ELEVENLABS_API_KEY (paid); run only with approval"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "full-reel-pipeline-short-form-edit-or-ghost-editor",
+          "status": "configured",
+          "requires": [
+            "Footage, transcript, optional Python venvs (ghost-editor setup scripts)"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "watched-folder-inbox",
+          "status": "configured",
+          "requires": [
+            "Windows Task Scheduler action updated to apps\\content-editor\\scripts\\drive-inbox-hidden.vbs",
+            "HERK_DRIVE_ROOT in apps/content-editor/.env",
+            "claude.cmd on PATH"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "carousel-images",
+          "status": "verified",
+          "requires": [
+            "npm ci in apps/news-carousel",
+            "Google Chrome (CHROME_PATH if not /usr/bin/google-chrome)"
+          ],
+          "evidence": "docs/migration.md#news-carousel-import (8/8 tests; demo rendered; real carousel re-rendered pixel-identical, frames inspected)"
+        },
+        {
+          "id": "carousel-live-writer-claude-api",
+          "status": "planned",
+          "requires": [
+            "ANTHROPIC_API_KEY in a secret store; not wired in apps/news-carousel/src/write.js"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "carousel-illustrations-higgsfield",
+          "status": "planned",
+          "requires": [
+            "Higgsfield connection, verified billing, budget caps; mock provider only today"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "instagram-publishing",
+          "status": "planned",
+          "requires": [
+            "Out of scope; drafts stay private"
+          ],
+          "evidence": null
+        },
+        {
+          "id": "fetch-reference-video-yt-dlp",
+          "status": "configured",
+          "requires": [
+            "yt-dlp on PATH; network access to the platform",
+            "Reference analysis only"
+          ],
+          "evidence": null
+        }
+      ],
+      "also_operates": "apps/news-carousel/"
+    }
+  ]
+}

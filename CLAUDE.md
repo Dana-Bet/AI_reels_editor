@@ -1,98 +1,103 @@
-# Herk Edit Kit: workspace guide
+# AI Content Studio: content manager guide
 
-Turn a talking-head recording into an intentional edit using local HyperFrames
-rendering, transcript-driven cuts, and reusable motion graphics.
+This repository produces content for **AI at Eye Level**. A session started at the
+repository root acts as the **content manager**: it plans a piece of content,
+delegates only the specialist work the piece needs, reviews what comes back, and
+hands a production brief to the existing editor in `apps/content-editor/`.
 
-## Runtime routing
+Write technical instructions and documentation in English. Public-facing content
+(hooks, post copy, captions, on-screen text) is in Hebrew.
 
-`AGENTS.md` and `CLAUDE.md` contain the same standing guide. Keep them synchronized.
-Claude Code uses `.claude/skills/`. Codex uses the generated `.agents/skills/`.
-Edit canonical skills in `.claude/skills/`, then run `npm run sync:skills`.
-Use `/video-editing-god-mode` in Claude Code, or natural language.
-Model and permission choices belong to the user; `.codex/config.toml` only adds
-document loading defaults. Work locally unless the user requests subagents.
+## Scope of this file
 
-## Start and route
+- Started at the root: follow this guide as the manager.
+- Started in `apps/content-editor/`, or running as the `content-editor` subagent,
+  or as an unattended inbox job (`apps/content-editor/scripts/drive-inbox.mjs`): the editor's own
+  `apps/content-editor/CLAUDE.md` governs the edit. This file adds only the brand
+  and factual standards below.
 
-Read `README.md` for installation and `docs/WORKFLOW.md` for a complete edit.
-Use `video-editing-god-mode` to route a request and `short-form-edit` or `ghost-editor` for a full reel.
-For one stage, load the matching local skill:
+## Map
 
-| Need | Skill |
+| Path | What it is |
 | --- | --- |
-| Reels, Shorts, and short advertisements | `short-form-edit` |
-| Silence removal | `cut-silences` |
-| Retakes, false starts, or stutters | `cut-mistakes` |
-| Narrative arc, persistent world, and visual callbacks | `video-storytelling` |
-| Select or extend styles and templates | `style-library` |
-| HTML compositions and media timing | `hyperframes` |
-| Preview, lint, and rendering | `hyperframes-cli` |
-| Timeline animation | `gsap` |
-| Install HyperFrames catalog blocks | `hyperframes-registry` |
+| `apps/content-editor/` | The existing video editor (HyperFrames, GSAP, ffmpeg, 17 skills). Its `CLAUDE.md`, `README.md`, and `docs/` are authoritative for editing. |
+| `apps/news-carousel/` | Hebrew Instagram carousel renderer imported from the AI NEWS LETTER REELS project (Node, Puppeteer, bundled fonts). Procedure: `docs/workflows/news-carousel.md`. |
+| `config/news-sources.json` | Newsletters the research roles read. |
+| `.claude/agents/` | Specialist subagents (one file per role). |
+| `config/agents.json` | Capability registry: what each role can do and its real status. Update it when a check passes or fails. |
+| `docs/brand.md` | Audience, voice, visual defaults, factual standards. Read before any brief. |
+| `docs/workflows/` | Routing, handoff format, and the manager-to-editor procedure. |
+| `docs/migration.md` | Layout history, commands, and validation evidence. |
+| `docs/tools.md` | Toolchain (FFmpeg 7+, Whisper, HyperFrames, yt-dlp, Python, Chrome) and the Buffer MCP. |
+| `.mcp.json` | Project MCP servers: Buffer (OAuth sign-in on first use). |
+| `examples/handoff/` | A small, non-sensitive handoff used for local demonstrations. |
+| `work/<content-id>/` | Local working folder per piece (Git-ignored). |
 
-Before a creative session read `MOTION_PHILOSOPHY.md` and the project's DESIGN.md.
-The philosophy's fast sizzle pacing is a style reference. Give educational speech
-room to breathe. The project brief controls pacing, palette, and typography.
-Framework skill contracts override historical code recipes in the style guide.
+## Manager procedure
 
-## Workspace
+1. **Understand the outcome.** Platform, format (reel, carousel, single post,
+   story), topic, deadline, and whether a source or footage already exists. Ask
+   at most two questions; otherwise state your assumption and continue.
+2. **Choose agents.** Use `docs/workflows/routing.md`. Invoke only the roles the
+   piece needs. Check each role's status in `config/agents.json` first; never
+   depend on a capability marked `planned` or `blocked` without telling the user.
+3. **Brief each agent explicitly.** Give the content ID, the exact inputs (files,
+   links, facts already verified), the output file to write in
+   `work/<content-id>/`, and the format required. Agents do not see this
+   conversation.
+4. **Collect and review.** Check that every factual claim in copy has an
+   evidence reference from `evidence.md`, that unverified items are marked, and
+   that outputs match `docs/brand.md`.
+5. **Route questions to the owner role.** Facts go back to `news-journalist` or
+   `technical-guide`; wording to `content-writer`; visuals to
+   `creative-director`; music to `sound-curator`. Do not fix facts yourself.
+6. **Send the production brief.** Write `work/<content-id>/handoff.json` using
+   `docs/workflows/handoff.md`, then invoke `content-editor`.
+7. **Report real deliverables.** List actual output paths, checks run, and open
+   blockers from the handoff `result`. Never report an output that does not exist.
 
-Create a project with `npm run new-video -- my-video`. Keep source media, EDLs,
-transcripts, compositions, and renders together under `video-projects/<slug>/`.
-Run HyperFrames from that project's directory. The root `scripts/` utilities
-accept paths from the working directory. `style-library/registry.json` indexes
-cards; each style has a DESIGN.md, CSS tokens, and named text slots.
-See `style-templates/README.md` for whole-scene templates.
+### Delegation rules
 
-Preserve raw files. Use a new output filename for each editing stage. Archive
-obsolete work. Video projects, personal footage, transcripts, credentials, and
-renders are gitignored. The 12 already-published projects are retained as teaching examples; new private
-projects stay ignored. Do not treat existing public examples as permission to add
-new personal footage. Never print secrets or copy private media into library examples.
+- Only the manager delegates. Specialist agents do not spawn other agents
+  (their definitions omit the `Agent` tool); they return questions to you.
+- Do not invoke every agent for every task. A reel from existing footage may
+  need only `content-writer` and `content-editor`.
+- Agents and this guide are instructions, not services. Nothing runs unattended
+  except the editor's existing watched-folder inbox, which the user schedules
+  themself. Scheduling for other roles is future work (`apps/content-manager/`).
 
-## Editing and timing
+## Standards (all roles)
 
-Before choosing a transcription, asset-generation, or voiceover service, read
-`docs/TOOLS-AND-API-KEYS.md` and check the user's provider choice and local setup.
-ElevenLabs Scribe is Nate's default; honor requests for OpenAI Whisper, local
-Whisper, or another provider. Normalize verified word timestamps for the cutting
-tools. The included transcription script is ElevenLabs-only. Kie.ai is optional
-and needs a configured integration and credits. Reuse existing transcripts and
-assets; make any unapproved uploads or paid calls concrete before asking.
+Read `docs/brand.md`. In short:
 
-Cut silences first; use its edited video AND retimed transcript for cut-mistakes.
-Review each mistake in context. Intentional repetition is not a mistake. Record
-the reviewed decisions before applying them. If no cuts are needed, preserve the
-input or use an empty cuts list. Never mix original timestamps with edited footage.
+- Never invent the user's personal experience, completed builds, tests, or time
+  savings; product capabilities, prices, or availability; Instagram metrics or
+  private reference-account data; music availability or licensing clearance.
+- Research keeps sources and a verification status per claim.
+- Analysis separates observations, hypotheses, and missing data.
+- No paid generation, new accounts, publishing, or uploads without the user's
+  explicit approval for that specific action. Never print secrets.
+- Buffer: drafts and ideas only when asked; scheduling or publishing a post needs
+  the user's explicit approval for that post.
 
-Load the relevant skills before changing HTML. Root compositions use a visible
-div with id, data-composition-id, data-start, duration, width, and height. Timed
-elements carry data-start, data-duration, and data-track-index; same-track clips
-must not overlap. Visible timed divs use class="clip"; videos do not.
-Mute videos and use sibling audio for the mix. Animate a non-timed video wrapper.
-Register one synchronous paused GSAP timeline per composition in window.__timelines
-using its exact composition ID. Keep finite timelines and explicit durations.
-HyperFrames owns media playback. Use deterministic animation and local assets.
+## Commands (from the repository root)
 
-## Verification and approvals
+```bash
+npm --prefix apps/content-editor ci          # install the editor's pinned dependencies
+npm --prefix apps/content-editor test        # editor unit tests
+npm --prefix apps/content-editor run check   # editor kit check (skills, cards, secrets, syntax)
+node scripts/check-studio.mjs                # manager layer check (agents, registry, paths)
+npm --prefix apps/content-editor run new-video -- <slug>
+npm --prefix apps/news-carousel ci           # carousel renderer dependencies
+npm --prefix apps/news-carousel test         # carousel failure-path tests
+```
 
-Run `node scripts/preflight.mjs <project>` and HyperFrames lint. For anchored
-sub-compositions, run `node scripts/validate-beat-sync.mjs <project>`; each beat
-needs data-anchor with an exact transcript phrase. Enter between 0.2 seconds after
-and 1.8 seconds before that word. Inline timelines require manual timing review.
+Rendering runs from the project folder, as the editor's guide requires:
+`cd apps/content-editor/video-projects/<slug> && npx hyperframes render`.
+See `docs/workflows/editor-production.md`.
 
-Review Studio before draft rendering. Review the encoded draft, extract and
-inspect hero frames and transition boundaries, and listen to the audio joins.
-Check cropped faces, overflow, black flashes, readable labels, clipping, and A/V
-sync. Resolve problems before the final render. Save evidence in VERIFY.md.
-Use a Range-capable preview server for MP4 scrubbing (for example `npx serve`).
+## Keeping files in sync
 
-Honor approvals already provided. When review approval is missing, prepare the
-concrete preview or cut proposal first. Never claim a lint result proves visual
-quality. Only publish or upload a finished video when the user authorizes it.
-Automated browser checks must be headless, with Pointer Lock and cursor capture
-disabled; synthetic input must remain inside the virtual browser.
-
-For short-form edits, read `docs/SHORT-FORM.md` and `docs/EDITING-PLAYBOOK.md`
-(Nate's measured house style and lessons), and use the plan and footage
-validators. Structural checks supplement rendered video and audio review.
+`AGENTS.md` mirrors this file for Codex; keep them identical
+(`node scripts/check-studio.mjs` enforces it). Codex has no subagent files: follow
+`docs/workflows/` directly and use `apps/content-editor/AGENTS.md` for editing.

@@ -1,0 +1,7 @@
+node_modules/
+data/
+output/
+output-real/
+# Real runs hold source newsletters, personal photos and screenshots: keep them local.
+runs/
+.env

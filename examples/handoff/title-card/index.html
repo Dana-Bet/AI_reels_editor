@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="he"><head><meta charset="utf-8"><title>AI at Eye Level title card (demo)</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#F7F1E8;color:#1F1A17;font-family:Arial,"DejaVu Sans",sans-serif}
+#title-card{position:relative;width:1080px;height:1920px;overflow:hidden;background:#F7F1E8}
+.panel{position:absolute;left:90px;right:90px;top:560px;padding:90px 80px;background:#FFFBF5;border-radius:36px;text-align:right}
+.eyebrow{font-size:40px;color:#5C524B;letter-spacing:1px}
+h1{font-size:112px;line-height:1.12;margin:36px 0 0;font-weight:700}
+.key{color:#9E5A52}
+.rule{height:10px;width:260px;background:#D8A7A0;border-radius:5px;margin:56px 0 0 auto}
+.sub{font-size:46px;line-height:1.4;color:#5C524B;margin:48px 0 0}
+.tag{position:absolute;right:90px;bottom:220px;font-size:34px;color:#5C524B}
+</style></head><body>
+<div id="title-card" data-composition-id="title-card" data-start="0" data-duration="4" data-width="1080" data-height="1920">
+<div id="panel" dir="rtl" class="panel clip" data-start="0" data-duration="4" data-track-index="0">
+<div class="eyebrow">דוגמה מקומית</div>
+<h1>בינה מלאכותית<br><span class="key">בגובה העיניים</span></h1>
+<div class="rule"></div>
+<p class="sub">כרטיס כותרת לבדיקת העורך, בלי מידע אמיתי ובלי שירות בתשלום.</p>
+</div>
+<div id="tag" dir="rtl" class="tag clip" data-start="0" data-duration="4" data-track-index="1"><bdi>AI at Eye Level</bdi></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.from('#panel',{opacity:0,y:40,duration:.6,ease:'power2.out'},0);
+tl.from('.rule',{scaleX:0,transformOrigin:'right center',duration:.5,ease:'power2.out'},.5);
+tl.from('.sub',{opacity:0,y:16,duration:.5,ease:'power2.out'},.8);
+tl.from('#tag',{opacity:0,duration:.6,ease:'power1.out'},1.2);
+window.__timelines=window.__timelines||{};window.__timelines['title-card']=tl;
+</script></body></html>

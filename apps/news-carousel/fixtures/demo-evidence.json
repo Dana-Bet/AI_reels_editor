@@ -1,0 +1,29 @@
+{
+  "_note": "MOCK evidence for the fictional demo. Stands in for fetching primary sources. Not real pages.",
+  "redirects": {
+    "https://track.demo-digest.example/c/abc123": "https://brightloom.example/blog/family-planner"
+  },
+  "pages": {
+    "https://brightloom.example/blog/family-planner": {
+      "kind": "official_announcement",
+      "publisher": "Brightloom (fictional)",
+      "published": "2026-12-10",
+      "facts": {
+        "feature": "Photo of a printed schedule becomes suggested calendar events",
+        "calendars": ["Google Calendar", "Outlook"],
+        "status": "beta",
+        "regions": "US and Israel",
+        "limit_events_per_photo": 20,
+        "review_before_save": true,
+        "pricing": null,
+        "handwriting_support": null
+      }
+    },
+    "https://social.example/post/98765": {
+      "kind": "social_post",
+      "publisher": "unverified account",
+      "published": "2026-12-11",
+      "facts": {}
+    }
+  }
+}

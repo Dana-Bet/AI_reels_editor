@@ -1,18 +1,34 @@
-# Personal inputs, transcripts, edit decisions, and renders stay local.
+# AI Content Studio: repository-wide ignore rules.
+# The editor keeps its own detailed rules in apps/content-editor/.gitignore.
+
+# Credentials and local environment files. Commit only *.example files.
 .env
 .env.*
 !.env.example
 *.env
 *.pem
 *.key
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Dependencies, caches, logs.
 node_modules/
-raw-media/
-video-projects/
-renders/
-**/renders/
-**/assets/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Large media, renders, databases, and private working data stay outside Git.
+# Keep them under ignored folders such as apps/content-editor/video-projects/,
+# apps/content-editor/raw-media/, or work/ at the root.
+work/
 tmp/
+renders/
 archives/
+*.db
+*.sqlite
 *.mp4
 *.mov
 *.mkv
@@ -23,32 +39,8 @@ archives/
 *.aac
 *.flac
 *.zip
-*.log
-__pycache__/
-*.pyc
-.DS_Store
-Thumbs.db
-.vscode/
-.claude/settings.local.json
-.codex/auth.json
-.codex/sessions/
-.codex/history.jsonl
 
-# Deliberately public synthetic timing data, without media.
-!examples/short-form/assets/
-!examples/short-form/assets/*.json
-
-# README art and the app's own assets are public.
-!/assets/
-!/assets/**
-!app/.github/assets/
-!app/.github/assets/**
-!app/public/**
-
-# Personal house style (copy CLAUDE.local.example.md).
-CLAUDE.local.md
-
-# Skills ship their own small media (examples, sound packs, graphics) under their own licenses.
-!.claude/skills/**
-!.agents/skills/**
-!site/media/*.mp4
+# Pre-migration locations of editor data. If they still exist at the root after
+# checking out this branch, move them with scripts/move-editor-local-data.mjs.
+/video-projects/
+/raw-media/

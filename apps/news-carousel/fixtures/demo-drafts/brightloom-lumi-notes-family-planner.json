@@ -1,0 +1,107 @@
+{
+  "_note": "Demo draft for a FICTIONAL story. In live mode this text is written by Claude from verified facts.",
+  "theme": {
+    "motif": "calendar",
+    "accent": "coral",
+    "_why": "family scheduling story",
+    "image_prompt": "aesthetic home desk with a laptop showing a calendar, printed school schedule beside it, soft morning light, cream and blush tones, no text on screen",
+    "collage_prompts": [
+      "אמא מצלמת דף חוגים בטלפון",
+      "לפטופ עם יומן על שולחן אסתטי",
+      "קפה ומחברת ליד לוח זמנים",
+      "ידיים מקלידות, אור בוקר רך"
+    ]
+  },
+  "slides": [
+    {
+      "type": "hook",
+      "kicker": "חדש בכלים",
+      "title": "דף החוגים נכנס [[לבד]] ליומן",
+      "body": "ככה זה עובד, צעד אחר צעד"
+    },
+    {
+      "type": "what_changed",
+      "kicker": "מה חדש",
+      "title": "Family Planner ב-[[Lumi Notes]]",
+      "body": "מצלמים דף עם לוח זמנים, והאפליקציה מציעה אירועים ל-Google Calendar או ל-Outlook.",
+      "tag": "בטא · הוכרז 10.12.2026",
+      "claims": [
+        "feature",
+        "calendars",
+        "status",
+        "published"
+      ]
+    },
+    {
+      "type": "use_case",
+      "kicker": "ביום-יום",
+      "title": "דף החוגים [[ביומן]] בצילום אחד",
+      "body": "מצלמות את הדף, עוברות על האירועים המוצעים, ומאשרות רק את מה שנכון. שום דבר לא נכנס בלי אישור.",
+      "claims": [
+        "review_before_save"
+      ]
+    },
+    {
+      "type": "steps",
+      "kicker": "איך מתחילות",
+      "title": "שלושה [[צעדים]] פשוטים",
+      "steps": [
+        "מעדכנות את Lumi Notes לגרסה האחרונה",
+        "בוחרות Family Planner ומצלמות את הדף",
+        "בודקות כל אירוע מוצע ומאשרות"
+      ],
+      "claims": [
+        "feature",
+        "review_before_save"
+      ]
+    },
+    {
+      "type": "limits",
+      "kicker": "חשוב לדעת",
+      "title": "מה [[עוד לא ידוע]]",
+      "rows": [
+        {
+          "label": "זמינות",
+          "value": "בטא, בארה\"ב ובישראל",
+          "verified": true,
+          "claims": [
+            "status",
+            "regions"
+          ]
+        },
+        {
+          "label": "מגבלה",
+          "value": "עד 20 אירועים לתמונה",
+          "verified": true,
+          "claims": [
+            "limit_events_per_photo"
+          ]
+        },
+        {
+          "label": "מחיר",
+          "value": "לא פורסם בהודעה הרשמית",
+          "verified": false,
+          "claims": [
+            "pricing"
+          ]
+        },
+        {
+          "label": "כתב יד",
+          "value": "לא צוין אם נתמך",
+          "verified": false,
+          "claims": [
+            "handwriting_support"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "kicker": "ולסיום",
+      "title": "איזה לוח זמנים הייתן [[מצלמות ראשון?]]",
+      "body": "ספרו לי בתגובות 👇",
+      "source_line": "מקור: הודעה רשמית של Brightloom · 10.12.2026"
+    }
+  ],
+  "caption": "מה אם צילום אחד של דף החוגים היה הופך לאירועים ביומן? 📅\n\nBrightloom הכריזה על Family Planner ב-Lumi Notes: מצלמים לוח זמנים מודפס, ומקבלים הצעות לאירועים ב-Google Calendar או ב-Outlook. הכול עובר אישור שלכן לפני שנכנס ליומן.\n\nמה ידוע: בטא, בארה\"ב ובישראל, עד 20 אירועים לתמונה.\nמה עוד לא ידוע: מחיר, ותמיכה בכתב יד.\n\nאיזה לוח זמנים הייתן מצלמות ראשון? 👇\n\nמקור: הודעה רשמית של Brightloom, 10.12.2026\n\n⚠️ הדגמה: זו ידיעה בדיונית לבדיקת המערכת, לא חדשה אמיתית.\n\n#AIבגובההעיניים #בינהמלאכותית #נשיםבהייטק"
+}
