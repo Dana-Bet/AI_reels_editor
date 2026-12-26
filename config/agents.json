@@ -1,6 +1,6 @@
 {
   "$comment": "Capability registry. Status values: planned (described, not operationally configured), configured (instructions and invocation available, not verified here), verified (the documented operation completed; see evidence), blocked (a named prerequisite is missing or the behavior fails). Update a status only with evidence.",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "verification_environment": "Linux cloud container: Node 22.23.5, npm 10.9.9, Google Chrome, ffmpeg 9.0.2 (imageio-ffmpeg) with ffprobe 6.1.1, whisper.cpp v1.9.6, yt-dlp 2026.12.12, Python 3.13. Setup: scripts/setup-cloud-tools.sh. Not yet re-run on Dana's machine.",
   "manager": {
     "role": "content-manager",
@@ -248,6 +248,14 @@
             "apps/content-editor/scripts/capture-site.mjs (Playwright Chromium)"
           ],
           "evidence": null
+        },
+        {
+          "id": "ui-design-guidance",
+          "status": "verified",
+          "requires": [
+            ".claude/skills/ui-ux-pro-max/SKILL.md (Python 3, local data)"
+          ],
+          "evidence": "2026-12-26: search.py --design-system --direction rtl and a Hebrew google-fonts query returned results in the cloud container; see docs/tools.md"
         },
         {
           "id": "generated-illustrations",

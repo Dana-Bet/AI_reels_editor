@@ -57,6 +57,7 @@ Studio-level skills in `.claude/skills/` (used by the root agents, not the edito
 | --- | --- | --- |
 | `writing-clearly-and-concisely` | Jesse Vincent (obra/the-elements-of-style), text by William Strunk Jr. | Public Domain |
 | `feynman` | AI Content Studio (own wording of the Feynman technique) | this repository's license |
+| `ui-ux-pro-max` | Next Level Builder (github.com/nextlevelbuilder/ui-ux-pro-max-skill, v2.15.0, commit 2f9be02; tests removed) | MIT (see its `LICENSE`) |
 
 `lemo-opuscar` is a launcher only: it downloads the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar) on
 first use; that library's own license applies. `real-sfx` ships no sound files: it indexes sound libraries the user

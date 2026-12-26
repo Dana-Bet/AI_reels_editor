@@ -27,6 +27,10 @@ Any piece with visuals beyond plain captions.
 4. Illustrations: describe them; generation with a paid provider needs the
    user's approval and is not part of this role.
 5. Hebrew layout: RTL per `docs/brand.md`, safe areas, readable sizes.
+   For on-screen UI (demo dashboards, app mockups, web pages, slides with UI),
+   check layout, contrast, and typography with `.claude/skills/ui-ux-pro-max/SKILL.md`
+   (local search, e.g. `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<topic>" --design-system --direction rtl`).
+   Its colors and fonts are suggestions only: `docs/brand.md` wins.
 6. News carousels follow the existing carousel style in `docs/brand.md`: fill the
    draft's `theme` (motif, accent, cover collage or single photo, background photo)
    and each step slide's `shots`. Use Dana's own photos and real screenshots, or

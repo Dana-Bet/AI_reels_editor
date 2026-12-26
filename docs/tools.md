@@ -48,3 +48,23 @@ upload, and post metrics. Instagram posts need an image or video and a post type
 
 Rule for every role: creating a Buffer draft or idea is fine once Dana asks for it;
 scheduling or publishing a post needs Dana's explicit approval for that post.
+
+## UI UX Pro Max skill
+
+Design guidance for anything that looks like an interface: demo dashboards in reels,
+app mockups, web pages, slides with UI. Vendored at `.claude/skills/ui-ux-pro-max/`
+(MIT, v2.15.0, upstream github.com/nextlevelbuilder/ui-ux-pro-max-skill). It is a
+local CSV database plus a Python 3 search script (standard library only, no network,
+no API keys). Claude Code loads it automatically in this repository.
+
+```bash
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "minimal analytics dashboard" --design-system --direction rtl
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py "Hebrew" --domain google-fonts
+```
+
+Only the core skill was taken. The upstream plugin also ships `design` (logo and
+icon generation through paid image APIs), `brand`, `design-system`, `slides`,
+`banner-design` and `ui-styling`; they were left out. On a personal machine the full
+plugin installs with `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill`
+then `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill`. Brand colors and fonts in
+`docs/brand.md` always override the palettes it suggests.
