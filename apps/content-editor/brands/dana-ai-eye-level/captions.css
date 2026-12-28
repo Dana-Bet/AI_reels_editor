@@ -1,0 +1,10 @@
+/* Dana — "AI בגובה עיניים" reel subtitles (LOCKED, approved by Dana 2026-12-19). 1080x1920. */
+.cap { display: flex; flex-direction: column; align-items: center; direction: rtl; }
+.cap .small, .cap .key {
+  font-family: 'Heebo', sans-serif; color: #fff; white-space: nowrap; line-height: 1.05;
+  text-shadow: 0 2px 6px rgba(0,0,0,.7), 0 0 24px rgba(0,0,0,.75), 0 0 60px rgba(0,0,0,.55);
+}
+.cap .small { font-weight: 400; font-size: 84px; }
+.cap .key   { font-weight: 900; font-size: 128px; letter-spacing: -0.01em; }
+/* Over a busy white background (headline collages) add a soft dark ellipse behind the caption, never a box: */
+.cap-scrim { background: radial-gradient(ellipse 560px 230px at center, rgba(0,0,0,.75), transparent 100%); }
