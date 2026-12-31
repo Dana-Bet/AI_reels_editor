@@ -57,6 +57,7 @@ Studio-level skills in `.claude/skills/` (used by the root agents, not the edito
 | --- | --- | --- |
 | `writing-clearly-and-concisely` | Jesse Vincent (obra/the-elements-of-style), text by William Strunk Jr. | Public Domain |
 | `feynman` | AI Content Studio (own wording of the Feynman technique) | this repository's license |
+| `ig-audit`, `ig-caption`, `ig-carousel`, `ig-comment`, `ig-dm`, `ig-human`, `ig-plan`, `ig-profile`, `ig-reel`, `ig-reply`, `ig-repurpose`, `ig-story`, `ig-viral` | Jake Schincariol (github.com/Jakeschincariol/instagram-agent-skill, v1.0.0, commit d03c56b; unchanged, `templates/voice.md` moved into `ig-reel/templates/`) | MIT (see each folder's `LICENSE`) |
 | `ui-ux-pro-max` | Next Level Builder (github.com/nextlevelbuilder/ui-ux-pro-max-skill, v2.15.0, commit 2f9be02; tests removed) | MIT (see its `LICENSE`) |
 
 `lemo-opuscar` is a launcher only: it downloads the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar) on

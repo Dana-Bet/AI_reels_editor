@@ -38,9 +38,18 @@ if (!token || !userId) {
 const MEDIA_FIELDS = 'id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count';
 // Requested one by one so a metric that does not apply (or was renamed) does not lose the rest.
 const METRICS = {
-  REELS: ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'total_interactions', 'ig_reels_avg_watch_time', 'ig_reels_video_view_total_time'],
-  FEED: ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'total_interactions'],
+  REELS: ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'total_interactions', 'follows', 'profile_visits', 'ig_reels_avg_watch_time', 'ig_reels_video_view_total_time'],
+  FEED: ['views', 'reach', 'likes', 'comments', 'shares', 'saved', 'total_interactions', 'follows', 'profile_visits'],
 };
+// Account-level growth metrics for the last 28 days (feed-analyst growth layer).
+// Each is requested alone; a refused or renamed metric is recorded under `errors`.
+const ACCOUNT_METRICS = [
+  { metric: 'follower_count', params: { period: 'day' } },
+  { metric: 'follows_and_unfollows', params: { period: 'day', metric_type: 'total_value', breakdown: 'follow_type' } },
+  { metric: 'reach', params: { period: 'day', metric_type: 'total_value', breakdown: 'follow_type' } },
+  { metric: 'profile_links_taps', params: { period: 'day', metric_type: 'total_value' } },
+  { metric: 'accounts_engaged', params: { period: 'day', metric_type: 'total_value' } },
+];
 
 async function get(path, params = {}) {
   const url = new URL(`https://graph.facebook.com/${version}/${path}`);
@@ -75,6 +84,19 @@ async function ownMedia() {
       }
     }
   }
+  const until = Math.floor(Date.now() / 1000);
+  const since = until - 28 * 24 * 3600;
+  account.insights = {};
+  account.errors = {};
+  for (const { metric, params } of ACCOUNT_METRICS) {
+    try {
+      const r = await get(`${userId}/insights`, { metric, ...params, since: String(since), until: String(until) });
+      account.insights[metric] = r.data?.[0] ?? null;
+    } catch (e) {
+      account.errors[metric] = e.message;
+    }
+  }
+  account.insights_window = { since: new Date(since * 1000).toISOString(), until: new Date(until * 1000).toISOString() };
   return { account, media: media.slice(0, limit) };
 }
 
