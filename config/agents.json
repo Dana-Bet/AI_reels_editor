@@ -178,6 +178,15 @@
             "Optional screenshots or exports in work/feed-<date>/inputs/"
           ],
           "evidence": null
+        },
+        {
+          "id": "growth-layer",
+          "status": "blocked",
+          "requires": [
+            "Same token as pull-own-results-instagram-api (account insights: follower_count, follows_and_unfollows, reach)",
+            "ig-audit, ig-viral, ig-profile, ig-plan skills (.claude/skills, docs/workflows/instagram-pack.md)"
+          ],
+          "evidence": null
         }
       ]
     },

@@ -24,6 +24,7 @@ Write technical instructions and documentation in English. Public-facing content
 | `apps/news-carousel/` | Hebrew Instagram carousel renderer imported from the AI NEWS LETTER REELS project (Node, Puppeteer, bundled fonts). Procedure: `docs/workflows/news-carousel.md`. |
 | `config/news-sources.json` | Newsletters the research roles read. |
 | `.claude/agents/` | Specialist subagents (one file per role). |
+| `.claude/skills/ig-*` | Instagram skill pack (hooks, captions, audit, growth). Studio rules and who uses which: `docs/workflows/instagram-pack.md`. |
 | `config/agents.json` | Capability registry: what each role can do and its real status. Update it when a check passes or fails. |
 | `docs/brand.md` | Audience, voice, visual defaults, factual standards. Read before any brief. |
 | `docs/workflows/` | Routing, handoff format, and the manager-to-editor procedure. |

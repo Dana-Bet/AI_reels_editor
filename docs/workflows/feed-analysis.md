@@ -33,6 +33,17 @@ node scripts/instagram-pull.mjs work/feed-<YYYY-MM-DD>/data
 Then the manager invokes `feed-analyst` with the run folder. Cloud runs copy
 the folder to `/mnt/project-files/feed-analyst/<YYYY-MM-DD>/`.
 
+## Growth layer
+
+Each run also reports follower change, ranks posts by follows and sends per
+reach, lists what to stop and what to do more of, and drafts an engagement list
+for Dana to act on by hand (see `.claude/agents/feed-analyst.md`, step 5). The
+pull adds account insights for the last 28 days (`follower_count`,
+`follows_and_unfollows`, `reach` by follower type, `profile_links_taps`,
+`accounts_engaged`) and per-post `follows` and `profile_visits`; any metric the
+API refuses is kept under `errors`. Methods come from the Instagram skill pack
+(`docs/workflows/instagram-pack.md`). The same token scopes are enough.
+
 ## Limits
 
 - Reference accounts must be public professional accounts; others return an error, recorded as is.
