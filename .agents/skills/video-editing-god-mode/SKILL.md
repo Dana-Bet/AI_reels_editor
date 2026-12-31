@@ -18,6 +18,8 @@ Ask at most two questions, then route:
 | They want | Use |
 | --- | --- |
 | A reel, YouTube Short, TikTok or short ad from talking-head footage | `short-form-edit` (or `ghost-editor` for a full phone-reel pipeline) |
+| Direct a video from brief to storyboard, motion spec and build (director) | `video-director` |
+| Interview the user with the right questions before building, from the storyboard | `grill-me` (runs after every storyboard) |
 | Hooks, pacing and loops that hold attention in a short | `short-form-retention` |
 | Copy the editing style of a trending reel onto their footage | `trend-style-copy` |
 | Break down why a viral video works (shot list, structure, brief) | `video-structure-analyzer` |
