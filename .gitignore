@@ -52,3 +52,7 @@ CLAUDE.local.md
 !.claude/skills/**
 !.agents/skills/**
 !site/media/*.mp4
+
+# video-director: upstream sound pack (install locally with its setup.py)
+.claude/skills/video-director/real-sfx/vendor/node_modules/
+.agents/skills/video-director/real-sfx/vendor/node_modules/

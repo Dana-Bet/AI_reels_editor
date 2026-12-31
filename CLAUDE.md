@@ -21,6 +21,8 @@ For one stage, load the matching local skill:
 | Need | Skill |
 | --- | --- |
 | Reels, Shorts, and short advertisements | `short-form-edit` |
+| Direct a video: brief, storyboard, motion spec, build | `video-director` |
+| Questions to Dana before building, from the storyboard | `grill-me` |
 | Silence removal | `cut-silences` |
 | Retakes, false starts, or stutters | `cut-mistakes` |
 | Narrative arc, persistent world, and visual callbacks | `video-storytelling` |
